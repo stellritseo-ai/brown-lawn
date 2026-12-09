@@ -1,5 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CityPageTemplate } from "@/components/site/CityPageTemplate";
+import { buildCityServiceSchema, buildPageHead } from "@/lib/seo";
+import wmWarehouse from "@/assets/gallery/nesbit-warehouse-agricultural-cleaning.webp";
+import wmOffice from "@/assets/gallery/memphis-office-facility-deep-cleaning.webp";
+import wmComm from "@/assets/gallery/horn-lake-commercial-grounds-care.webp";
 
 const cityData = {
   cityName: "West Memphis",
@@ -8,8 +12,22 @@ const cityData = {
   zipCodes: ["72301", "72303"],
   distanceFromHQ: "18 miles",
   isHQ: false,
+  heroTitlePrefix: "Commercial Cleaning, Warehouse Washing & Lawn Care in ",
   introDescription:
-    "Located just across the Mississippi River bridges within our verified 50-mile service corridor, West Memphis is a major transport, logistics, and residential hub. Brown Lawn Care & Cleaning Service LLC provides commercial janitorial cleaning, industrial warehouse floor power washing, and property maintenance services across West Memphis, AR.",
+    "Just across the Mississippi River bridges within our 50-mile service area, West Memphis is a major I-40 / I-55 logistics, industrial, and residential hub. Brown Lawn Care & Cleaning Service, LLC serves 72301 and 72303 with commercial janitorial contracts, warehouse pressure washing, and commercial/residential grounds maintenance.",
+  featuredSection: {
+    badge: "West Memphis Industrial, Commercial & Logistics Care",
+    heading: "Warehouse Pressure Washing, Commercial Cleaning & Grounds in West Memphis, AR",
+    body: "Distribution centers, trucking terminals, offices, and commercial properties near the I-40 / I-55 junction need dependable, insured crews for concrete floor degreasing, office janitorial, and perimeter lawn and brush maintenance.",
+    highlights: [
+      "Heavy-duty warehouse concrete floor pressure washing & loading dock cleanup",
+      "Scheduled commercial office janitorial, breakroom & restroom sanitization",
+      "Commercial grounds mowing, perimeter brush clearing & gravel lot grading",
+      "Licensed, general liability insured & bonded across MS, TN, and AR",
+    ],
+    ctaLabel: "Explore Commercial Cleaning",
+    ctaHref: "/services/office-commercial-cleaning",
+  },
   localLandmarks: [
     "Southland Casino Hotel area",
     "West Memphis Port & River Industrial District",
@@ -24,15 +42,39 @@ const cityData = {
     "Broadway Avenue",
   ],
   turfAndClimateNotes:
-    "West Memphis commercial and logistics facilities demand reliable, heavy-duty janitorial maintenance, high-pressure concrete degreasing, and perimeter weed abatement to ensure safe and clean operating standards.",
-  faqs: [
+    "West Memphis commercial facilities and logistics yards require consistent exterior mowing, perimeter weed and brush clearing, gravel lot grading, and heavy-duty indoor floor and warehouse pressure washing.",
+  localProjects: [
     {
-      q: "Do you service commercial facilities and warehouses in West Memphis, AR?",
-      a: "Yes, we specialize in warehouse pressure washing, industrial sanitization, office janitorial contracts, and grounds maintenance for West Memphis businesses.",
+      img: wmWarehouse,
+      title: "Warehouse & Industrial Floor Power Washing",
+      service: "Warehouse Cleaning",
+      alt: "Heavy-duty warehouse floor pressure washing serving West Memphis, AR",
     },
     {
-      q: "Are you licensed and insured to work in Arkansas?",
-      a: "Yes, Brown Lawn Care & Cleaning Service LLC carries comprehensive liability insurance and is bonded to operate across our entire 50-mile tri-state corridor (MS · TN · AR).",
+      img: wmOffice,
+      title: "Commercial Office & Breakroom Deep Cleaning",
+      service: "Commercial Cleaning",
+      alt: "Commercial office janitorial and deep cleaning serving West Memphis, AR",
+    },
+    {
+      img: wmComm,
+      title: "Commercial Building Grounds & Perimeter Care",
+      service: "Commercial Grounds",
+      alt: "Commercial property grounds maintenance and mowing serving West Memphis, AR",
+    },
+  ],
+  faqs: [
+    {
+      q: "Do you clean commercial offices and warehouses in West Memphis, AR?",
+      a: "Yes. We provide warehouse floor pressure washing, loading dock cleanup, scheduled office janitorial care, and commercial grounds maintenance for businesses across West Memphis (72301, 72303).",
+    },
+    {
+      q: "Are you licensed and insured to work across the river in Arkansas?",
+      a: "Yes. Brown Lawn Care & Cleaning Service, LLC carries general liability insurance and bonding across our tri-state MS, TN, and AR service area.",
+    },
+    {
+      q: "Do you also handle commercial lawn mowing and brush clearing in West Memphis?",
+      a: "Yes. We handle commercial lawn maintenance, fence-line brush clearing, and gravel lot regrading for West Memphis commercial properties.",
     },
   ],
   nearbyCities: [
@@ -44,50 +86,32 @@ const cityData = {
 };
 
 function WestMemphisPage() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Brown Lawn Care & Cleaning Service, LLC - West Memphis",
-    "telephone": "+16625711048",
-    "url": "https://www.brownlawncarecleaningservicellc.com/service-areas/west-memphis-ar",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "West Memphis",
-      "addressRegion": "AR",
-      "postalCode": "72301",
-      "addressCountry": "US"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "West Memphis, AR"
-    }
-  };
+  const schemas = buildCityServiceSchema({
+    cityName: cityData.cityName,
+    stateCode: cityData.stateCode,
+    countyName: cityData.countyName,
+    zipCodes: cityData.zipCodes,
+    path: "/service-areas/west-memphis-ar",
+    description: cityData.introDescription,
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      {schemas.map((schema, idx) => (
+        <script key={idx} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      ))}
       <CityPageTemplate {...cityData} />
     </>
   );
 }
 
 export const Route = createFileRoute("/service-areas/west-memphis-ar")({
-  head: () => ({
-    meta: [
-      { title: "Commercial Cleaning & Property Care in West Memphis AR | Brown Lawn Care" },
-      { name: "description", content: "Professional commercial janitorial, warehouse power washing & property maintenance in West Memphis, AR (72301, 72303). Call (662) 571-1048 for free quotes." },
-      { property: "og:title", content: "Commercial Cleaning & Property Care in West Memphis AR | Brown Lawn Care" },
-      { property: "og:description", content: "Licensed, insured & bonded commercial cleaning and property services in West Memphis, AR. Fast 24-hr estimates." },
-      { property: "og:url", content: "https://www.brownlawncarecleaningservicellc.com/service-areas/west-memphis-ar" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://www.brownlawncarecleaningservicellc.com/service-areas/west-memphis-ar" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Commercial Cleaning & Lawn West Memphis AR | Brown Lawn",
+      description:
+        "Commercial janitorial, warehouse pressure washing & grounds maintenance in West Memphis, AR (72301, 72303). Licensed & insured. Call (662) 571-1048.",
+      path: "/service-areas/west-memphis-ar",
+    }),
   component: WestMemphisPage,
 });

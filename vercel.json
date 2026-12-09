@@ -1,4 +1,11 @@
 {
   "buildCommand": "npm run build",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "redirects": [
+    {
+      "source": "/services/residential-warehouse-cleaning",
+      "destination": "/services/residential-wire-house-cleaning",
+      "permanent": true
+    }
+  ]
 }

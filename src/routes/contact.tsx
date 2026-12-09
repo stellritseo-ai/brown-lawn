@@ -1,65 +1,46 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHeader } from "@/components/site/PageHeader";
-import { ContactPageContent } from "@/components/site/ContactPageContent";
+import { ContactPageContent, CONTACT_FAQS } from "@/components/site/ContactPageContent";
 import { Toaster } from "@/components/ui/sonner";
 import { useLanguage } from "@/hooks/useLanguage";
+import {
+  BUSINESS_EMAIL,
+  BUSINESS_NAME,
+  BUSINESS_PHONE_E164,
+  OPENING_HOURS_SPEC,
+  ORG_ID,
+  REAL_POSTAL_ADDRESS,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageHead,
+} from "@/lib/seo";
 
 function ContactPage() {
   const { t } = useLanguage();
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.brownlawncarecleaningservicellc.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Contact Us",
-        "item": "https://www.brownlawncarecleaningservicellc.com/contact"
-      }
-    ]
-  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Contact Us", path: "/contact" },
+  ]);
 
   const contactSchema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "name": "Contact Brown Lawn Care & Cleaning Service, LLC",
-    "url": "https://www.brownlawncarecleaningservicellc.com/contact",
-    "mainEntity": {
+    name: `Contact ${BUSINESS_NAME}`,
+    url: `${SITE_URL}/contact`,
+    mainEntity: {
       "@type": "HomeAndConstructionBusiness",
-      "name": "Brown Lawn Care & Cleaning Service, LLC",
-      "telephone": "+16625711048",
-      "email": "royleebrown@ymail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Alden Lake Dr W",
-        "addressLocality": "Horn Lake",
-        "addressRegion": "MS",
-        "postalCode": "38637",
-        "addressCountry": "US"
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "10:00",
-          "closes": "19:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Saturday"],
-          "opens": "15:00",
-          "closes": "20:00"
-        }
-      ]
-    }
+      "@id": ORG_ID,
+      name: BUSINESS_NAME,
+      telephone: BUSINESS_PHONE_E164,
+      email: BUSINESS_EMAIL,
+      address: REAL_POSTAL_ADDRESS,
+      openingHoursSpecification: OPENING_HOURS_SPEC,
+    },
   };
+
+  const faqSchema = buildFaqSchema(CONTACT_FAQS);
 
   return (
     <SiteLayout>
@@ -71,10 +52,14 @@ function ContactPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <PageHeader
         eyebrow={t("Contact Us", "Contáctenos")}
         title={t("Contact Brown Lawn Care & Cleaning Service", "Contacto con Brown Lawn Care & Cleaning Service")}
-        subtitle={t("We're here to help — request a free quote, call (662) 571-1048, or schedule emergency storm damage service.", "Estamos aquí para ayudarle — pida su cotización gratis o llame al (662) 571-1048.")}
+        subtitle={t("Call (662) 571-1048, email royleebrown@ymail.com, or send a message for hours, scheduling, and fast estimates.", "Llame al (662) 571-1048, envíe un correo o solicite su estimado hoy.")}
       />
       <ContactPageContent />
       <Toaster />
@@ -83,19 +68,12 @@ function ContactPage() {
 }
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Us & Free Estimates | Brown Lawn Care & Cleaning Service LLC" },
-      { name: "description", content: "Contact Brown Lawn Care & Cleaning Service LLC in Horn Lake, MS. Call (662) 571-1048 for free quotes on lawn care, landscaping, tree removal, and commercial cleaning." },
-      { property: "og:title", content: "Contact Us & Free Estimates | Brown Lawn Care & Cleaning Service LLC" },
-      { property: "og:description", content: "Free lawn care, landscaping, tree removal, and commercial cleaning estimates within 24 hours. Call (662) 571-1048." },
-      { property: "og:url", content: "https://www.brownlawncarecleaningservicellc.com/contact" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://www.brownlawncarecleaningservicellc.com/contact" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Contact Brown Lawn Care & Cleaning | Call (662) 571-1048",
+      description:
+        "Reach Brown Lawn Care & Cleaning Service, LLC by phone at (662) 571-1048 or online. Check business hours, Horn Lake office location, and response times.",
+      path: "/contact",
+    }),
   component: ContactPage,
 });

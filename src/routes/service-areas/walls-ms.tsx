@@ -1,5 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CityPageTemplate } from "@/components/site/CityPageTemplate";
+import { buildCityServiceSchema, buildPageHead } from "@/lib/seo";
+import wallsMow from "@/assets/gallery/horn-lake-residential-grass-cutting.webp";
+import wallsBrush from "@/assets/gallery/hernando-heavy-brush-clearing.webp";
+import wallsGravel from "@/assets/gallery/olive-branch-gravel-driveway-grading.webp";
 
 const cityData = {
   cityName: "Walls",
@@ -8,8 +12,23 @@ const cityData = {
   zipCodes: ["38680"],
   distanceFromHQ: "5 miles",
   isHQ: false,
+  heroTitlePrefix: "Lawn Care, Brush Clearing & Gravel Driveway Services in ",
   introDescription:
-    "Located in western DeSoto County near the Mississippi River Delta corridor, Walls features agricultural properties, peaceful residential neighborhoods, and expanding commercial sectors along Highway 61. Brown Lawn Care & Cleaning Service LLC provides dependable weekly lawn mowing, brush clearing, gravel driveway grading, and residential/warehouse cleaning across Walls, MS.",
+    "Just 5 miles west of our Horn Lake headquarters along Highway 61 and Goodman Road West, Walls features rural Delta homesteads, agricultural structures, and growing residential subdivisions. Brown Lawn Care & Cleaning Service, LLC serves 38680 with weekly lawn mowing, ditch and brush clearing, gravel driveway repair, and barn/warehouse cleaning.",
+  featuredSection: {
+    badge: "5 Miles From Horn Lake HQ · Western DeSoto County",
+    heading: "Rural Property Lawn Care, Brush Clearing & Barn Cleaning in Walls, MS",
+    body: "Rich Delta soils along Highway 61 and Starlanding Road fuel fast-growing grass and thick perimeter brush. Our local crew keeps Walls residences, long gravel lanes, ditches, and farm buildings clean, graded, and well-maintained.",
+    highlights: [
+      "Weekly & bi-weekly residential and large-lot lawn mowing in 38680",
+      "Heavy-duty brush cutting, briar clearing & ditch/fence-line cleanup",
+      "Gravel driveway grading, pothole repair & fill dirt / topsoil delivery",
+      "Storm tree limb removal with rapid business-hours dispatch from Horn Lake",
+      "Barn, equipment shed & warehouse pressure washing and sanitization",
+    ],
+    ctaLabel: "Explore Residential & Warehouse Cleaning",
+    ctaHref: "/services/residential-wire-house-cleaning",
+  },
   localLandmarks: [
     "Town of Walls Municipal area",
     "Highway 61 Delta corridor",
@@ -23,15 +42,39 @@ const cityData = {
     "Delta View Road",
   ],
   turfAndClimateNotes:
-    "Properties in Walls often deal with rich delta soils and vigorous weed growth. Our maintenance programs feature high-lift mower blades, thorough perimeter trimming, ditch line management, and heavy-duty brush cutting to keep large lots tidy and accessible.",
-  faqs: [
+    "Walls properties sit on fertile Delta soils that encourage rapid summer grass and weed growth. High-lift mower blades, consistent perimeter string trimming, and seasonal brush clearing keep both subdivision lawns and large rural lots accessible and sharp.",
+  localProjects: [
     {
-      q: "Do you service homes and farms along Hwy 61 in Walls, MS?",
-      a: "Yes, we regularly service properties, farm residences, and small businesses along the Highway 61 and Goodman Road West corridors.",
+      img: wallsMow,
+      title: "Residential Grass Cutting & Perimeter Trimming",
+      service: "Lawn Mowing",
+      alt: "Residential grass cutting and perimeter trimming serving Walls, MS",
     },
     {
-      q: "Can you repair gravel driveways and clear thick brush in Walls?",
-      a: "Yes, we grade gravel driveways, deliver fill dirt/topsoil, clear overgrown briars, and remove fallen trees across Walls and western DeSoto County.",
+      img: wallsBrush,
+      title: "Heavy Brush & Briar Clearing",
+      service: "Brush Removal",
+      alt: "Heavy brush and overgrown lot clearing serving Walls, MS",
+    },
+    {
+      img: wallsGravel,
+      title: "Gravel Driveway Repair & Regrading",
+      service: "Gravel & Dirt Work",
+      alt: "Gravel driveway grading and pothole repair serving Walls, MS",
+    },
+  ],
+  faqs: [
+    {
+      q: "Do you service homes and agricultural properties along Hwy 61 in Walls, MS?",
+      a: "Yes. Being just 5 miles away in Horn Lake, we regularly serve residential neighborhoods, farm residences, and small businesses along Highway 61, Goodman Road West, and Starlanding Road.",
+    },
+    {
+      q: "Can you repair gravel driveways and clear overgrown brush in Walls?",
+      a: "Yes. We grade gravel driveways, deliver crushed stone and fill dirt, clear thick briars and fence lines, and haul away fallen storm limbs across Walls (38680).",
+    },
+    {
+      q: "Do you pressure wash barns and storage warehouses in Walls?",
+      a: "Yes. Our high-pressure washing crew cleans agricultural barns, concrete pads, equipment rooms, and storage warehouses.",
     },
   ],
   nearbyCities: [
@@ -44,50 +87,32 @@ const cityData = {
 };
 
 function WallsPage() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Brown Lawn Care & Cleaning Service, LLC - Walls",
-    "telephone": "+16625711048",
-    "url": "https://www.brownlawncarecleaningservicellc.com/service-areas/walls-ms",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Walls",
-      "addressRegion": "MS",
-      "postalCode": "38680",
-      "addressCountry": "US"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "Walls, MS"
-    }
-  };
+  const schemas = buildCityServiceSchema({
+    cityName: cityData.cityName,
+    stateCode: cityData.stateCode,
+    countyName: cityData.countyName,
+    zipCodes: cityData.zipCodes,
+    path: "/service-areas/walls-ms",
+    description: cityData.introDescription,
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      {schemas.map((schema, idx) => (
+        <script key={idx} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      ))}
       <CityPageTemplate {...cityData} />
     </>
   );
 }
 
 export const Route = createFileRoute("/service-areas/walls-ms")({
-  head: () => ({
-    meta: [
-      { title: "Lawn Care & Landscaping in Walls MS | Brown Lawn Care" },
-      { name: "description", content: "Professional lawn mowing, landscaping, gravel driveway repair, brush clearing & cleaning in Walls, MS (38680). Call (662) 571-1048 for free quotes." },
-      { property: "og:title", content: "Lawn Care & Landscaping in Walls MS | Brown Lawn Care" },
-      { property: "og:description", content: "Licensed, insured & bonded lawn care and property cleaning in Walls, MS. Fast 24-hr estimates." },
-      { property: "og:url", content: "https://www.brownlawncarecleaningservicellc.com/service-areas/walls-ms" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://www.brownlawncarecleaningservicellc.com/service-areas/walls-ms" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Lawn Care, Brush & Gravel Walls MS | Brown Lawn Care",
+      description:
+        "Weekly lawn mowing, brush clearing, gravel driveway repair, tree removal & barn cleaning in Walls, MS (38680). 5 miles from Horn Lake HQ. Call (662) 571-1048.",
+      path: "/service-areas/walls-ms",
+    }),
   component: WallsPage,
 });

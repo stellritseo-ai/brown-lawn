@@ -10,34 +10,20 @@ import {
   Globe,
   ChevronDown,
 } from "lucide-react";
-import logoImg from "@/assets/logo.png";
+import logoImg from "@/assets/logo.webp";
 import { Link } from "@tanstack/react-router";
 import { useLanguage } from "@/hooks/useLanguage";
+import { BBB_PROFILE_URL } from "@/lib/seo";
 
-const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
+const ShieldBadgeIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-  </svg>
-);
-
-const HomeIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-    <polyline points="9 22 9 12 15 12 15 22" />
-  </svg>
-);
-
-const MapMarkerIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-    <circle cx="12" cy="10" r="3" />
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    <path d="m9 12 2 2 4-4" />
   </svg>
 );
 
 const socials = [
-  { icon: FacebookIcon, href: "https://www.facebook.com", label: "Facebook" },
-  { icon: HomeIcon, href: "https://nextdoor.com", label: "Nextdoor" },
-  { icon: MapMarkerIcon, href: "https://www.google.com/business", label: "Google My Business" },
+  { icon: ShieldBadgeIcon, href: BBB_PROFILE_URL, label: "BBB Accredited Business Profile" },
 ];
 
 /** Collapsible section exclusively for mobile view */
@@ -111,11 +97,14 @@ export function Footer() {
     { label: "Southaven, MS", href: "/service-areas/southaven-ms" },
     { label: "Olive Branch, MS", href: "/service-areas/olive-branch-ms" },
     { label: "Hernando, MS", href: "/service-areas/hernando-ms" },
+    { label: "Walls, MS", href: "/service-areas/walls-ms" },
+    { label: "Nesbit, MS", href: "/service-areas/nesbit-ms" },
     { label: "Memphis, TN", href: "/service-areas/memphis-tn" },
     { label: "Collierville, TN", href: "/service-areas/collierville-tn" },
     { label: "Germantown, TN", href: "/service-areas/germantown-tn" },
     { label: "Cordova, TN", href: "/service-areas/cordova-tn" },
-    { label: "All Service Areas (50-Mi)", href: "/service-areas" },
+    { label: "West Memphis, AR", href: "/service-areas/west-memphis-ar" },
+    { label: "All Service Areas", href: "/service-areas" },
   ];
 
   return (
@@ -134,7 +123,7 @@ export function Footer() {
           {/* Logo & Description */}
           <div className="mb-4">
             <Link to="/" className="flex items-center gap-3 mb-4">
-              <img src={logoImg} alt="Brown Lawn Care Logo" className="h-14 w-auto object-contain" />
+              <img src={logoImg} alt="Brown Lawn Care & Cleaning Service Logo" width={140} height={56} loading="lazy" className="h-14 w-auto object-contain" />
             </Link>
 
             <p className="text-[13px] text-slate-300 leading-relaxed font-medium mb-4">
@@ -264,7 +253,7 @@ export function Footer() {
           {/* Col 1: Brand Info (col-span-3) */}
           <div className="lg:col-span-3 space-y-6">
             <Link to="/" className="inline-block">
-              <img src={logoImg} alt="Brown Lawn Care Logo" className="h-16 w-auto object-contain" />
+              <img src={logoImg} alt="Brown Lawn Care & Cleaning Service Logo" width={160} height={64} loading="lazy" className="h-16 w-auto object-contain" />
             </Link>
 
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm font-medium">

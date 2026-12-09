@@ -4,27 +4,14 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { Projects } from "@/components/site/Projects";
 import { EmergencyCTA } from "@/components/site/EmergencyCTA";
 import { useLanguage } from "@/hooks/useLanguage";
+import { buildBreadcrumbSchema, buildPageHead } from "@/lib/seo";
 
 function ProjectsPage() {
   const { t } = useLanguage();
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.brownlawncarecleaningservicellc.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Gallery",
-        "item": "https://www.brownlawncarecleaningservicellc.com/projects"
-      }
-    ]
-  };
+  const schema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Gallery", path: "/projects" },
+  ]);
 
   return (
     <SiteLayout>
@@ -33,9 +20,9 @@ function ProjectsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <PageHeader
-        eyebrow={t("Gallery", "Galería")}
-        title={t("See Our Work — Before & After.", "Vea Nuestro Trabajo — Antes y Después.")}
-        subtitle={t("Every project tells a story. Browse our gallery to see the Brown difference in Horn Lake, MS & 50-mile radius.", "Cada proyecto cuenta una historia. Explore nuestra galería para ver la diferencia de Brown en Horn Lake y 50 millas.")}
+        eyebrow={t("Project Gallery", "Galería de Proyectos")}
+        title={t("Lawn Care, Landscaping & Cleaning Project Gallery", "Galería de Proyectos de Césped, Paisajismo y Limpieza")}
+        subtitle={t("Real results across Horn Lake, Southaven, Olive Branch, Hernando, and Memphis — before and after lawn maintenance, mulching, tree clearing, gravel driveways, and cleaning.", "Resultados reales en Horn Lake, Southaven, Olive Branch, Hernando y Memphis.")}
       />
       <Projects />
       <EmergencyCTA />
@@ -44,19 +31,12 @@ function ProjectsPage() {
 }
 
 export const Route = createFileRoute("/projects")({
-  head: () => ({
-    meta: [
-      { title: "Work Gallery & Before/After | Brown Lawn Care & Cleaning Service LLC" },
-      { name: "description", content: "Before & after project gallery of lawn mowing, landscaping, tree cutting, gravel driveway repair, and cleaning work across Horn Lake, MS & 50-mile radius." },
-      { property: "og:title", content: "Work Gallery & Before/After | Brown Lawn Care & Cleaning Service LLC" },
-      { property: "og:description", content: "Browse our before and after gallery of lawn care, landscaping, and cleaning craftsmanship in Horn Lake, MS." },
-      { property: "og:url", content: "https://www.brownlawncarecleaningservicellc.com/projects" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://www.brownlawncarecleaningservicellc.com/projects" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Project Gallery & Before/After Photos | Brown Lawn Care MS",
+      description:
+        "See real lawn mowing, landscaping, mulch, tree removal, gravel driveway, and commercial cleaning photos from Horn Lake, Southaven, Olive Branch & Memphis.",
+      path: "/projects",
+    }),
   component: ProjectsPage,
 });

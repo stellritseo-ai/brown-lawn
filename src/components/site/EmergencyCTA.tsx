@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Phone, Clock, ShieldCheck, CheckCircle2, AlertTriangle, Zap, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { Button } from "@/components/ui/button";
+import { LazyVideo, VIDEO } from "./LazyVideo";
 
 export function EmergencyCTA() {
   const { t } = useLanguage();
@@ -11,16 +12,11 @@ export function EmergencyCTA() {
     <section className="relative w-full overflow-hidden py-16 sm:py-20 lg:py-24 text-white bg-[#0A100B] border-y border-[#2E7D32]/30">
       {/* Background Video with Multi-Layered Gradients */}
       <div className="absolute inset-0 z-0 select-none pointer-events-none overflow-hidden">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
+        <LazyVideo
+          mp4={VIDEO.heroMp4}
+          poster={VIDEO.heroPoster}
           className="h-full w-full object-cover scale-105 filter brightness-75"
-        >
-          <source src="https://res.cloudinary.com/ki6vfkhw/video/upload/v1787692982/herovideo.mov" />
-        </video>
+        />
 
         {/* Layered Gradient Overlays for High Contrast & Visual Luxury */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#080D09]/98 via-[#080D09]/85 to-[#080D09]/60" />

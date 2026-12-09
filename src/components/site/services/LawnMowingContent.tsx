@@ -30,9 +30,37 @@ import {
 const CleaningIcon = Sparkles;
 import { useLanguage } from "@/hooks/useLanguage";
 
-import serviceMowing from "@/assets/service-mowing.png";
-import aboutHeroLandscaping from "@/assets/about-hero-landscaping.png";
+import serviceMowing from "@/assets/service-mowing.webp";
+import aboutHeroLandscaping from "@/assets/about-hero-landscaping.webp";
 import bbbLogo from "@/assets/bbb.svg";
+import galleryMowing1 from "@/assets/gallery/horn-lake-weekly-lawn-mowing.webp";
+import galleryMowing2 from "@/assets/gallery/horn-lake-lawn-edging-striping.webp";
+import galleryMowing3 from "@/assets/gallery/southaven-commercial-lawn-maintenance.webp";
+import { FaqAccordion } from "../FaqAccordion";
+import { ServiceAreasLinksCard } from "../ServiceAreasLinksCard";
+
+export const LAWN_MOWING_FAQS = [
+  {
+    q: "What is included with your weekly lawn mowing service in Horn Lake, MS?",
+    a: "Every scheduled visit includes commercial-grade mowing at the proper height for your grass type, string trimming along fence lines and obstacles, crisp vertical edging along sidewalks and driveways, and complete leaf blower clean-off of all hard surfaces.",
+  },
+  {
+    q: "Do you offer commercial lawn care maintenance in Memphis, TN and DeSoto County?",
+    a: "Yes. We provide recurring commercial lawn maintenance and groundskeeping for office parks, medical clinics, retail storefronts, HOAs, and multi-family properties across Horn Lake, Southaven, Olive Branch, Hernando, Memphis, Germantown, and Collierville.",
+  },
+  {
+    q: "How often should I mow my lawn in Mississippi and the Memphis area?",
+    a: "During peak growing season (April through September), weekly mowing keeps Bermuda, Zoysia, and St. Augustine lawns thick, green, and healthy without scalping. Bi-weekly mowing is available during slower spring and fall growth periods.",
+  },
+  {
+    q: "Do you offer lawn striping and flower bed edging?",
+    a: "Yes. Our commercial mowers deliver clean turf striping patterns, and we provide sharp concrete edging and spade-trench flower bed edging to keep curb appeal crisp year-round.",
+  },
+  {
+    q: "How do I get a free lawn mowing quote?",
+    a: "Call (662) 571-1048 or submit your address on our Free Quote page. We provide upfront, itemized residential and commercial lawn maintenance estimates within 24 hours.",
+  },
+];
 
 export function LawnMowingContent() {
   const { t } = useLanguage();
@@ -109,11 +137,17 @@ export function LawnMowingContent() {
   ];
 
   const addOns = [
-    { title: t("Landscaping & Design", "Paisajismo y Diseño"), desc: t("Design, mulching, shrub trimming, and bed edging", "Diseño, mantillo, poda de arbustos y orillado"), icon: Trees },
-    { title: t("Tree Care & Removal", "Cuidado de Árboles"), desc: t("Trimming, cutting, and safe tree removal", "Poda, corte y remoción segura de árboles"), icon: Trash2 },
-    { title: t("Brush Clearing", "Remoción de Maleza"), desc: t("Overgrown vegetation and dense brush clearing", "Limpieza de vegetación densa y maleza"), icon: Scissors },
-    { title: t("Gravel Driveways", "Entradas de Grava"), desc: t("Driveway repair, topsoil grading, and gravel installation", "Reparación de entradas, nivelación y grava"), icon: Truck },
-    { title: t("Cleaning Services", "Servicios de Limpieza"), desc: t("Commercial janitorial and residential deep cleans", "Limpieza comercial de oficinas y residencial"), icon: Sparkles },
+    { title: t("Landscaping & Design", "Paisajismo y Diseño"), desc: t("Design, mulching, shrub trimming, and bed edging", "Diseño, mantillo, poda de arbustos y orillado"), icon: Trees, href: "/services/landscaping" },
+    { title: t("Tree Care & Removal", "Cuidado de Árboles"), desc: t("Trimming, cutting, and safe tree removal", "Poda, corte y remoción segura de árboles"), icon: Trash2, href: "/services/tree-brush-removal" },
+    { title: t("Gravel & Dirt Work", "Entradas de Grava"), desc: t("Driveway repair, topsoil grading, and gravel installation", "Reparación de entradas, nivelación y grava"), icon: Truck, href: "/services/gravel-dirt-work" },
+    { title: t("Commercial Cleaning", "Limpieza Comercial"), desc: t("Scheduled office janitorial & medical facility sanitation", "Limpieza comercial de oficinas y clínicas"), icon: Sparkles, href: "/services/office-commercial-cleaning" },
+    { title: t("Residential & Warehouse", "Residencial y Almacén"), desc: t("Home deep cleaning & warehouse pressure washing", "Limpieza residencial y lavado de almacenes"), icon: Home, href: "/services/residential-wire-house-cleaning" },
+  ];
+
+  const recentProjects = [
+    { img: galleryMowing1, title: "Weekly Residential Lawn Mowing", loc: "Horn Lake, MS" },
+    { img: galleryMowing2, title: "Precision Lawn Edging & Striping", loc: "Horn Lake, MS" },
+    { img: galleryMowing3, title: "Commercial Grounds Maintenance", loc: "Southaven, MS" },
   ];
 
   return (
@@ -140,18 +174,18 @@ export function LawnMowingContent() {
                 <span>{t("Signature Property Service", "Servicio Destacado de Propiedad")}</span>
               </div>
 
-              {/* Page Title */}
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#111111] tracking-tight leading-[1.15]">
-                {t("Lawn Mowing & ", "Cortado y Mantenimiento de ")}
+              {/* Section Heading */}
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#111111] tracking-tight leading-[1.15]">
+                {t("Weekly Lawn Mowing & ", "Cortado Semanal y Mantenimiento de ")}
                 <span className="bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] bg-clip-text text-transparent">
-                  {t("Maintenance", "Césped")}
+                  {t("Turf Maintenance", "Césped")}
                 </span>
-              </h1>
+              </h2>
 
               {/* Subheadline Tagline */}
-              <h2 className="mt-3 text-lg sm:text-xl font-extrabold text-[#2E7D32] tracking-tight">
-                {t("Professional Lawn Care That Transforms Your Property", "Cuidado Profesional del Césped Que Transforma Su Propiedad")}
-              </h2>
+              <p className="mt-3 text-lg sm:text-xl font-extrabold text-[#2E7D32] tracking-tight">
+                {t("Residential Lawn Care & Commercial Groundskeeping Across Horn Lake, DeSoto County & Memphis", "Cuidado Residencial y Mantenimiento Comercial en Horn Lake, DeSoto y Memphis")}
+              </p>
 
               {/* Intro Paragraph */}
               <p className="mt-5 text-slate-700 text-base sm:text-lg leading-relaxed font-medium">
@@ -572,13 +606,17 @@ export function LawnMowingContent() {
             {addOns.map((add) => {
               const Icon = add.icon;
               return (
-                <div key={add.title} className="p-5 rounded-2xl bg-white border border-slate-200 text-left hover:border-[#2E7D32] transition shadow-2xs">
-                  <div className="w-9 h-9 rounded-xl bg-[#2E7D32]/10 text-[#2E7D32] flex items-center justify-center mb-3">
+                <Link
+                  key={add.title}
+                  to={add.href as any}
+                  className="group p-5 rounded-2xl bg-white border border-slate-200 text-left hover:border-[#2E7D32] hover:shadow-md transition shadow-2xs block"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-[#2E7D32]/10 group-hover:bg-[#2E7D32] text-[#2E7D32] group-hover:text-[#FFD54F] flex items-center justify-center mb-3 transition-colors">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h4 className="text-xs font-black text-[#111111]">{add.title}</h4>
+                  <h3 className="text-xs font-black text-[#111111] group-hover:text-[#2E7D32] transition-colors">{add.title}</h3>
                   <p className="text-[11px] text-slate-500 font-semibold mt-1 leading-snug">{add.desc}</p>
-                </div>
+                </Link>
               );
             })}
           </div>
@@ -612,65 +650,69 @@ export function LawnMowingContent() {
         </div>
       </section>
 
-      {/* ── SERVICE AREAS (MS, TN, AR) ─────────────────────────────────── */}
-      <section className="py-16 sm:py-20 bg-white">
+      {/* ── RECENT LAWN MOWING PROJECTS ────────────────────────────────── */}
+      <section className="py-16 bg-white border-b border-slate-100">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-[#111111] text-white p-8 sm:p-12 border border-[#D4AF37]/30 shadow-2xl relative overflow-hidden">
-            <div aria-hidden className="absolute -right-20 -top-20 w-80 h-80 bg-[#2E7D32]/20 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="text-center max-w-3xl mx-auto relative z-10">
-              <span className="text-xs font-black uppercase tracking-widest text-[#FFD54F] bg-white/10 px-3.5 py-1 rounded-full border border-white/20">
-                {t("Service Radius", "Radio de Servicio")}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 text-left">
+            <div>
+              <span className="text-xs font-black uppercase tracking-widest text-[#2E7D32]">
+                {t("Verified Local Work", "Trabajo Local Verificado")}
               </span>
-              <h2 className="mt-4 text-2xl sm:text-3xl font-black text-white tracking-tight">
-                {t("Lawn Mowing Service Areas (50-Mile Radius)", "Áreas de Servicio de Cortado de Césped")}
+              <h2 className="mt-1 text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
+                {t("Recent Lawn Mowing & Groundskeeping Projects", "Proyectos Recientes de Cortado de Césped")}
               </h2>
-              <p className="mt-2 text-slate-300 text-xs sm:text-sm font-medium">
-                {t(
-                  "We provide lawn mowing and grounds maintenance across Horn Lake and a 50-mile radius including:",
-                  "Ofrecemos mantenimiento de césped en Horn Lake y un radio de 50 millas incluyendo:"
-                )}
-              </p>
             </div>
-
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-left relative z-10">
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Mississippi</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  Southaven, Olive Branch, Hernando, Nesbit, Walls, Tunica, Senatobia, Batesville, Oxford, and surrounding communities.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Tennessee</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  Memphis, Germantown, Bartlett, Collierville, Arlington, and surrounding areas.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Arkansas</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  West Memphis, Marion, and surrounding communities.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-6 text-center relative z-10 text-xs text-slate-300 font-semibold italic">
-              "{t("Don't see your city? Give us a call—we may still be able to serve you within our 50-mile radius.", "¿No ve su ciudad? Llámenos, es posible que aún podamos servirle en nuestro radio de 50 millas.")}"
-            </div>
+            <Link to="/projects" className="text-xs font-black uppercase tracking-wider text-[#2E7D32] hover:underline inline-flex items-center gap-1.5">
+              {t("View Full Gallery", "Ver Galería Completa")} <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {recentProjects.map((proj) => (
+              <figure key={proj.title} className="rounded-2xl overflow-hidden border border-slate-200 bg-[#F7F7F7] shadow-xs text-left">
+                <img
+                  src={proj.img}
+                  alt={`${proj.title} in ${proj.loc} — Brown Lawn Care & Cleaning Service`}
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-56 object-cover"
+                />
+                <figcaption className="p-4">
+                  <div className="text-sm font-black text-[#111111]">{proj.title}</div>
+                  <div className="text-xs font-semibold text-[#2E7D32] mt-0.5 flex items-center gap-1">
+                    <MapPin className="w-3 h-3" /> {proj.loc}
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
+
+      {/* ── FREQUENTLY ASKED QUESTIONS ─────────────────────────────────── */}
+      <section className="py-16 sm:py-20 bg-[#F7F7F7] border-b border-slate-200">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="text-xs font-black uppercase tracking-widest text-[#2E7D32] bg-[#2E7D32]/10 px-3.5 py-1 rounded-full border border-[#2E7D32]/30">
+              {t("Local Lawn Care FAQs", "Preguntas Frecuentes")}
+            </span>
+            <h2 className="mt-4 text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
+              {t("Lawn Mowing & Maintenance Questions Answered", "Preguntas Sobre Cortado y Mantenimiento")}
+            </h2>
+          </div>
+          <FaqAccordion faqs={LAWN_MOWING_FAQS} groupName="lawn-mowing-faq" />
+        </div>
+      </section>
+
+      {/* ── SERVICE AREAS (MS, TN, AR) ─────────────────────────────────── */}
+      <ServiceAreasLinksCard
+        heading={t("Lawn Mowing & Commercial Lawn Care Service Areas", "Áreas de Servicio de Cortado de Césped")}
+        description={t(
+          "We maintain residential lawns and commercial properties across Horn Lake, DeSoto County, Memphis, Germantown, Collierville, and surrounding communities.",
+          "Mantenemos céspedes residenciales y propiedades comerciales en Horn Lake, DeSoto County, Memphis, Germantown y Collierville."
+        )}
+      />
 
       {/* ── GET YOUR FREE QUOTE CTA ────────────────────────────────────── */}
       <section className="py-16 sm:py-20 bg-[#2E7D32] text-white relative overflow-hidden">

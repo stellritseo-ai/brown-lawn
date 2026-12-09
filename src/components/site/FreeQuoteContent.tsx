@@ -43,7 +43,41 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { useLanguage } from "@/hooks/useLanguage";
 import { addWebEmail } from "@/lib/leads-store";
+import { trackQuoteSubmission } from "@/lib/analytics";
+import { FaqAccordion } from "./FaqAccordion";
+import { ServiceAreasLinksCard } from "./ServiceAreasLinksCard";
 import bbbLogo from "@/assets/bbb.svg";
+
+export const FREE_QUOTE_FAQS = [
+  {
+    q: "Is my quote really 100% free?",
+    a: "Yes, absolutely. We provide free, no-obligation quotes for all residential, commercial, and agricultural services. There is zero cost and no pressure to commit.",
+  },
+  {
+    q: "How long does it take to get a quote?",
+    a: "We respond to all online quote requests within 24 hours. For straightforward lawn care or cleaning jobs, we can often provide an estimate the same day.",
+  },
+  {
+    q: "Do you offer on-site assessments?",
+    a: "Yes! For larger landscaping overhauls, tree removals, gravel driveways, or commercial janitorial contracts, we schedule a convenient time to visit your property in person.",
+  },
+  {
+    q: "What information do you need for a quote?",
+    a: "We need your contact information, property address, the specific services you're interested in, and a brief description of the job (approximate acreage or square footage).",
+  },
+  {
+    q: "Can you provide quotes over the phone?",
+    a: "Yes! For simple or routine services like lawn mowing or basic office cleaning, we can often provide preliminary estimates right over the phone at (662) 571-1048.",
+  },
+  {
+    q: "What if my needs change after I receive a quote?",
+    a: "No problem at all! We can adjust your itemized quote as needed. Simply let us know if you want to add or remove services.",
+  },
+  {
+    q: "How long is your quote valid?",
+    a: "Our estimates are typically valid for 30 days. If material market costs change significantly after 30 days, we will verify pricing before starting.",
+  },
+];
 
 export function FreeQuoteContent() {
   const { t } = useLanguage();
@@ -160,6 +194,7 @@ export function FreeQuoteContent() {
         message: `Property Type: ${propertyType}\nProperty Size: ${propertySize}\nTimeline: ${timeline}\nBudget: ${budget}\nReferral Source: ${referralSource}\nPreferred Contact: ${preferredContact}\nAddress: ${address}\n\nDescription: ${description}`,
         source: "Dedicated Free Quote Page"
       });
+      trackQuoteSubmission("Free Quote Form", selectedServices.join(", "));
 
       toast.success(t("We'll respond within 24 hours with your free, itemized quote!", "¡Responderemos dentro de 24 horas con su cotización detallada gratis!"));
       form.reset();
@@ -292,12 +327,12 @@ export function FreeQuoteContent() {
             <span>{t("Fast, Transparent & No Obligation", "Rápido, Transparente y Sin Compromiso")}</span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-[#111111] tracking-tight leading-[1.15]">
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-[#111111] tracking-tight leading-[1.15]">
             {t("Get a ", "Solicite Una ")}
             <span className="bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] bg-clip-text text-transparent">
               {t("Free Quote", "Cotización Gratis")}
             </span>
-          </h1>
+          </h2>
 
           <p className="mt-6 text-slate-700 text-base sm:text-lg leading-relaxed font-medium max-w-3xl mx-auto">
             {t(
@@ -391,28 +426,28 @@ export function FreeQuoteContent() {
                     <Label htmlFor="fullName" className="text-xs font-black uppercase tracking-wider text-slate-700">
                       {t("Full Name (required)", "Nombre Completo (requerido)")}
                     </Label>
-                    <Input id="fullName" required placeholder="Roy Brown" className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
+                    <Input id="fullName" autoComplete="name" required placeholder={t("Your full name", "Su nombre completo")} className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
                   </div>
 
                   <div>
                     <Label htmlFor="phoneNumber" className="text-xs font-black uppercase tracking-wider text-slate-700">
                       {t("Phone Number (required)", "Número de Teléfono (requerido)")}
                     </Label>
-                    <Input id="phoneNumber" type="tel" required placeholder="(662) 571-1048" className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
+                    <Input id="phoneNumber" type="tel" autoComplete="tel" required placeholder={t("Your phone number", "Su número de teléfono")} className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
                   </div>
 
                   <div>
                     <Label htmlFor="emailAddress" className="text-xs font-black uppercase tracking-wider text-slate-700">
                       {t("Email Address (required)", "Correo Electrónico (requerido)")}
                     </Label>
-                    <Input id="emailAddress" type="email" required placeholder="royleebrown@ymail.com" className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
+                    <Input id="emailAddress" type="email" autoComplete="email" required placeholder="you@example.com" className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
                   </div>
 
                   <div>
                     <Label htmlFor="addressCity" className="text-xs font-black uppercase tracking-wider text-slate-700">
                       {t("Address / City (required)", "Dirección / Ciudad (requerido)")}
                     </Label>
-                    <Input id="addressCity" required placeholder="Horn Lake, MS" className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
+                    <Input id="addressCity" autoComplete="street-address" required placeholder={t("Street address, City, State", "Dirección, Ciudad, Estado")} className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
                   </div>
                 </div>
 
@@ -723,88 +758,20 @@ export function FreeQuoteContent() {
             </h2>
           </div>
 
-          <div className="mt-10 space-y-4">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="rounded-2xl bg-[#F7F7F7] border border-slate-200 overflow-hidden transition shadow-2xs"
-                >
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full text-left p-5 flex items-center justify-between gap-4 font-black text-sm sm:text-base text-[#111111] hover:text-[#2E7D32] transition-colors cursor-pointer"
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown className={`w-5 h-5 text-[#D4AF37] shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 font-medium leading-relaxed border-t border-slate-200/60 pt-3">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+          <div className="mt-10">
+            <FaqAccordion faqs={faqs} groupName="free-quote-faq" cardClassName="bg-[#F7F7F7] border border-slate-200" />
           </div>
         </div>
       </section>
 
       {/* ── SERVICE AREAS (MS, TN, AR) ─────────────────────────────────── */}
-      <section className="py-16 sm:py-20 bg-white border-t border-slate-100">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-[#111111] text-white p-8 sm:p-12 border border-[#D4AF37]/30 shadow-2xl relative overflow-hidden">
-            <div aria-hidden className="absolute -right-20 -top-20 w-80 h-80 bg-[#2E7D32]/20 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="text-center max-w-3xl mx-auto relative z-10">
-              <span className="text-xs font-black uppercase tracking-widest text-[#FFD54F] bg-white/10 px-3.5 py-1 rounded-full border border-white/20">
-                {t("Service Radius", "Radio de Servicio")}
-              </span>
-              <h2 className="mt-4 text-2xl sm:text-3xl font-black text-white tracking-tight">
-                {t("Service Areas For Free Quotes (50-Mile Radius)", "Áreas de Servicio Para Cotizaciones (50 Millas)")}
-              </h2>
-              <p className="mt-2 text-slate-300 text-xs sm:text-sm font-medium">
-                {t(
-                  "We provide free quotes for properties across Horn Lake and a 50-mile radius:",
-                  "Brindamos cotizaciones gratuitas para propiedades en Horn Lake y 50 millas a la redonda:"
-                )}
-              </p>
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-left relative z-10">
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Mississippi</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  Horn Lake, Southaven, Olive Branch, Hernando, Nesbit, Walls, Tunica, Senatobia, Batesville, Oxford, and surrounding communities.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Tennessee</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  Memphis, Germantown, Bartlett, Collierville, Arlington, and surrounding areas.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Arkansas</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  West Memphis, Marion, and surrounding communities.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ServiceAreasLinksCard
+        heading={t("Service Areas For Free Quotes (50-Mile Radius)", "Áreas de Servicio Para Cotizaciones (50 Millas)")}
+        description={t(
+          "We provide free, itemized quotes for residential and commercial properties across Horn Lake and surrounding MS, TN, and AR communities.",
+          "Brindamos cotizaciones gratuitas para propiedades en Horn Lake y 50 millas a la redonda."
+        )}
+      />
 
       {/* ── READY TO GET STARTED CTA BANNER ────────────────────────────── */}
       <section className="py-16 sm:py-20 bg-[#2E7D32] text-white relative overflow-hidden">

@@ -199,7 +199,12 @@ export function WhyChooseUs() {
             <div className="relative rounded-3xl overflow-hidden shadow-[0_30px_80px_-12px_rgba(0,0,0,0.2)] border-2 border-white/90 group">
               <video
                 ref={videoRef}
-                src="https://res.cloudinary.com/ki6vfkhw/video/upload/v1787693497/whychoose.mp4"
+                src="https://res.cloudinary.com/ki6vfkhw/video/upload/f_mp4,vc_h264,q_auto:eco,w_720/v1787693497/whychoose.mp4"
+                poster="https://res.cloudinary.com/ki6vfkhw/video/upload/so_0,f_auto,q_auto,w_720/v1787693497/whychoose.jpg"
+                preload="metadata"
+                width={720}
+                height={640}
+                aria-label="Brown Lawn Care crew at work on a Horn Lake, MS property"
                 autoPlay
                 loop
                 muted

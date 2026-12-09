@@ -2,6 +2,7 @@ import { ArrowRight, Award, BadgeCheck, Phone, ShieldCheck, Star } from "lucide-
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LazyVideo, VIDEO } from "./LazyVideo";
 
 export function Hero() {
   const { t } = useLanguage();
@@ -10,16 +11,13 @@ export function Hero() {
     <section className="relative isolate min-h-screen overflow-hidden pt-16 md:pt-20 flex items-center">
       {/* Background Video */}
       <div className="absolute inset-0 -z-10">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
+        <LazyVideo
+          priority
+          mp4={VIDEO.heroMp4}
+          poster={VIDEO.heroPoster}
+          alt="Lawn care crew mowing and edging a property in Horn Lake, MS"
           className="h-full w-full object-cover"
-        >
-          <source src="https://res.cloudinary.com/ki6vfkhw/video/upload/v1787692982/herovideo.mov" />
-        </video>
+        />
         {/* Stronger overlay on mobile for text readability */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/95 via-[#0F172A]/70 to-[#0F172A]/40 sm:from-[#0F172A]/90 sm:via-[#0F172A]/40 sm:to-transparent" />
       </div>

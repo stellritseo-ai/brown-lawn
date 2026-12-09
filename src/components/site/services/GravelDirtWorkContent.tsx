@@ -33,9 +33,37 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 
-import serviceGravel from "@/assets/service-gravel.png";
-import aboutEstateYard from "@/assets/about-estate-yard.png";
+import serviceGravel from "@/assets/service-gravel.webp";
+import aboutEstateYard from "@/assets/about-estate-yard.webp";
 import bbbLogo from "@/assets/bbb.svg";
+import galleryGravel1 from "@/assets/gallery/olive-branch-gravel-driveway-grading.webp";
+import galleryGravel2 from "@/assets/gallery/hernando-heavy-brush-clearing.webp";
+import galleryGravel3 from "@/assets/gallery/hernando-lawn-aeration-seeding.webp";
+import { FaqAccordion } from "../FaqAccordion";
+import { ServiceAreasLinksCard } from "../ServiceAreasLinksCard";
+
+export const GRAVEL_DIRT_FAQS = [
+  {
+    q: "How do you repair washed-out or rutted gravel driveways?",
+    a: "We regrade the existing base, fill potholes and ruts, establish a gentle center crown for rainwater drainage, spread fresh #57 limestone or crusher run stone, and compact the surface for lasting vehicle stability.",
+  },
+  {
+    q: "What type of gravel is best for driveways in Mississippi and Tennessee?",
+    a: "For a durable, rut-resistant driveway, we recommend a compacted base layer of Crusher Run (dense-grade limestone with fines that lock together) topped with 2–3 inches of clean #57 Limestone.",
+  },
+  {
+    q: "Do you deliver and spread screened topsoil and fill dirt?",
+    a: "Yes. We deliver and grade screened topsoil for lawn leveling and seeding, as well as compacted fill dirt for building pads, low spots, and slope stabilization across Horn Lake and DeSoto County.",
+  },
+  {
+    q: "Do you fix yard drainage problems and standing water?",
+    a: "Yes. We install French drains, dry creek swales, and correct yard grading slopes to direct rainwater safely away from foundations and driveways.",
+  },
+  {
+    q: "How long does a gravel driveway installation or repair take?",
+    a: "Most residential gravel driveway repairs or new installations take 1 to 3 days depending on driveway length, excavation depth, and drainage requirements.",
+  },
+];
 
 export function GravelDirtWorkContent() {
   const { t } = useLanguage();
@@ -165,11 +193,17 @@ export function GravelDirtWorkContent() {
   ];
 
   const addOns = [
-    { title: t("Lawn Mowing & Maintenance", "Cortado de Césped"), desc: t("Keep lawn borders pristine around newly graded gravel", "Mantenga impecables los bordes alrededor de la grava"), icon: Scissors },
-    { title: t("Landscaping & Design", "Paisajismo y Diseño"), desc: t("Install sod, mulch beds & decorative borders after dirt work", "Instale césped en rollo y mantillo tras nivelar"), icon: Trees },
-    { title: t("Tree & Brush Removal", "Remoción de Árboles"), desc: t("Clear overgrown trees and stumps before site grading", "Limpie árboles y tocones antes de nivelar el sitio"), icon: Trash2 },
-    { title: t("Cleaning Services", "Servicios de Limpieza"), desc: t("Post-construction site cleaning & power washing", "Limpieza de sitio post-construcción y lavado a presión"), icon: Sparkles },
-    { title: t("Brush Clearing & Land Prep", "Limpieza de Terrenos"), desc: t("Large acreage clearing prior to foundation dirt work", "Limpieza de grandes terrenos previa a trabajos de tierra"), icon: Sprout },
+    { title: t("Lawn Mowing & Maintenance", "Cortado de Césped"), desc: t("Keep lawn borders pristine around newly graded gravel", "Mantenga impecables los bordes alrededor de la grava"), icon: Scissors, href: "/services/lawn-mowing" },
+    { title: t("Landscaping & Design", "Paisajismo y Diseño"), desc: t("Install sod, mulch beds & decorative borders after dirt work", "Instale césped en rollo y mantillo tras nivelar"), icon: Trees, href: "/services/landscaping" },
+    { title: t("Tree & Brush Removal", "Remoción de Árboles"), desc: t("Clear overgrown trees and stumps before site grading", "Limpie árboles y tocones antes de nivelar el sitio"), icon: Trash2, href: "/services/tree-brush-removal" },
+    { title: t("Commercial Cleaning", "Limpieza Comercial"), desc: t("Office & facility maintenance for commercial sites", "Limpieza comercial de oficinas e instalaciones"), icon: Sparkles, href: "/services/office-commercial-cleaning" },
+    { title: t("Residential & Warehouse", "Residencial y Almacén"), desc: t("Deep home cleaning & barn pressure washing", "Limpieza residencial y lavado a presión"), icon: Home, href: "/services/residential-wire-house-cleaning" },
+  ];
+
+  const recentProjects = [
+    { img: galleryGravel1, title: "Gravel Driveway Installation & Leveling", loc: "Olive Branch, MS" },
+    { img: galleryGravel2, title: "Site Clearing & Land Preparation", loc: "Hernando, MS" },
+    { img: galleryGravel3, title: "Topsoil Grading & Turf Re-Seeding", loc: "Hernando, MS" },
   ];
 
   return (
@@ -196,18 +230,18 @@ export function GravelDirtWorkContent() {
                 <span>{t("Heavy Site Prep & Aggregate Grading", "Preparación de Sitio y Nivelación de Agregados")}</span>
               </div>
 
-              {/* Title */}
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#111111] tracking-tight leading-[1.15]">
-                {t("Gravel & Dirt ", "Trabajos de Grava y ")}
+              {/* Section Title */}
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#111111] tracking-tight leading-[1.15]">
+                {t("Gravel Driveways, Grading & ", "Entradas de Grava y ")}
                 <span className="bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] bg-clip-text text-transparent">
-                  {t("Work", "Tierra")}
+                  {t("Dirt Work", "Nivelación")}
                 </span>
-              </h1>
+              </h2>
 
               {/* Subheadline Tagline */}
-              <h2 className="mt-3 text-lg sm:text-xl font-extrabold text-[#2E7D32] tracking-tight">
-                {t("Expert Site Preparation and Surface Solutions", "Soluciones Expertas de Preparación de Sitio y Superficies")}
-              </h2>
+              <p className="mt-3 text-lg sm:text-xl font-extrabold text-[#2E7D32] tracking-tight">
+                {t("Expert Site Preparation, Topsoil Delivery & Driveway Repair", "Soluciones Expertas de Preparación de Sitio y Superficies")}
+              </p>
 
               {/* Intro Paragraph */}
               <p className="mt-5 text-slate-700 text-base sm:text-lg leading-relaxed font-medium">
@@ -706,6 +740,46 @@ export function GravelDirtWorkContent() {
         </div>
       </section>
 
+      {/* ── RECENT GRAVEL & GRADING PROJECTS ───────────────────────────── */}
+      <section className="py-16 bg-white border-b border-slate-100">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 text-left">
+            <div>
+              <span className="text-xs font-black uppercase tracking-widest text-[#2E7D32]">
+                {t("Verified Local Work", "Trabajo Local Verificado")}
+              </span>
+              <h2 className="mt-1 text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
+                {t("Recent Gravel Driveway & Site Prep Projects", "Proyectos Recientes de Grava y Nivelación")}
+              </h2>
+            </div>
+            <Link to="/projects" className="text-xs font-black uppercase tracking-wider text-[#2E7D32] hover:underline inline-flex items-center gap-1.5">
+              {t("View Full Gallery", "Ver Galería Completa")} <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {recentProjects.map((proj) => (
+              <figure key={proj.title} className="rounded-2xl overflow-hidden border border-slate-200 bg-[#F7F7F7] shadow-xs text-left">
+                <img
+                  src={proj.img}
+                  alt={`${proj.title} in ${proj.loc} — Brown Lawn Care & Cleaning Service`}
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-56 object-cover"
+                />
+                <figcaption className="p-4">
+                  <div className="text-sm font-black text-[#111111]">{proj.title}</div>
+                  <div className="text-xs font-semibold text-[#2E7D32] mt-0.5 flex items-center gap-1">
+                    <MapPin className="w-3 h-3" /> {proj.loc}
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── FREQUENTLY ASKED QUESTIONS (FAQS) ───────────────────────────── */}
       <section className="py-16 sm:py-24 bg-[#F7F7F7] border-y border-slate-200">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -714,33 +788,12 @@ export function GravelDirtWorkContent() {
               {t("Got Questions?", "¿Tiene Preguntas?")}
             </span>
             <h2 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-black text-[#111111] tracking-tight">
-              {t("Frequently Asked Questions", "Preguntas Frecuentes")}
+              {t("Gravel Driveway & Dirt Work FAQs", "Preguntas Frecuentes")}
             </h2>
           </div>
 
-          <div className="mt-10 space-y-4">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="rounded-2xl bg-white border border-slate-200 overflow-hidden transition shadow-2xs"
-                >
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full text-left p-5 flex items-center justify-between gap-4 font-black text-sm sm:text-base text-[#111111] hover:text-[#2E7D32] transition-colors cursor-pointer"
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown className={`w-5 h-5 text-[#D4AF37] shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 font-medium leading-relaxed border-t border-slate-100 pt-3">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+          <div className="mt-10">
+            <FaqAccordion faqs={GRAVEL_DIRT_FAQS} groupName="gravel-dirt-faq" />
           </div>
         </div>
       </section>
@@ -759,13 +812,17 @@ export function GravelDirtWorkContent() {
             {addOns.map((add) => {
               const Icon = add.icon;
               return (
-                <div key={add.title} className="p-5 rounded-2xl bg-[#F7F7F7] border border-slate-200 hover:border-[#2E7D32] transition shadow-2xs">
-                  <div className="w-9 h-9 rounded-xl bg-[#2E7D32]/10 text-[#2E7D32] flex items-center justify-center mb-3">
+                <Link
+                  key={add.title}
+                  to={add.href as any}
+                  className="group p-5 rounded-2xl bg-[#F7F7F7] border border-slate-200 hover:border-[#2E7D32] hover:shadow-md transition shadow-2xs block"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-[#2E7D32]/10 group-hover:bg-[#2E7D32] text-[#2E7D32] group-hover:text-[#FFD54F] flex items-center justify-center mb-3 transition-colors">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h4 className="text-xs font-black text-[#111111]">{add.title}</h4>
+                  <h3 className="text-xs font-black text-[#111111] group-hover:text-[#2E7D32] transition-colors">{add.title}</h3>
                   <p className="text-[11px] text-slate-500 font-semibold mt-1 leading-snug">{add.desc}</p>
-                </div>
+                </Link>
               );
             })}
           </div>
@@ -773,60 +830,13 @@ export function GravelDirtWorkContent() {
       </section>
 
       {/* ── SERVICE AREAS (MS, TN, AR) ─────────────────────────────────── */}
-      <section className="py-16 sm:py-20 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-[#111111] text-white p-8 sm:p-12 border border-[#D4AF37]/30 shadow-2xl relative overflow-hidden">
-            <div aria-hidden className="absolute -right-20 -top-20 w-80 h-80 bg-[#2E7D32]/20 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="text-center max-w-3xl mx-auto relative z-10">
-              <span className="text-xs font-black uppercase tracking-widest text-[#FFD54F] bg-white/10 px-3.5 py-1 rounded-full border border-white/20">
-                {t("Service Radius", "Radio de Servicio")}
-              </span>
-              <h2 className="mt-4 text-2xl sm:text-3xl font-black text-white tracking-tight">
-                {t("Gravel & Dirt Work Service Areas (50-Mile Radius)", "Áreas de Servicio de Grava y Tierra (50 Millas)")}
-              </h2>
-              <p className="mt-2 text-slate-300 text-xs sm:text-sm font-medium">
-                {t(
-                  "We deliver aggregate stone, fill dirt, topsoil, and provide heavy grading across Horn Lake and a 50-mile radius:",
-                  "Entregamos piedra, tierra de relleno, tierra vegetal y nivelación en Horn Lake y 50 millas a la redonda:"
-                )}
-              </p>
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-left relative z-10">
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Mississippi</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  Horn Lake, Southaven, Olive Branch, Hernando, Nesbit, Walls, Tunica, Senatobia, Batesville, Oxford, and surrounding communities.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Tennessee</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  Memphis, Germantown, Bartlett, Collierville, Arlington, and surrounding areas.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Arkansas</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  West Memphis, Marion, and surrounding communities.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ServiceAreasLinksCard
+        heading={t("Gravel Driveway & Grading Service Areas", "Áreas de Servicio de Grava y Nivelación")}
+        description={t(
+          "We deliver crushed limestone, topsoil, and fill dirt and repair gravel driveways across Horn Lake, Hernando, Olive Branch, Collierville, Memphis, and surrounding areas.",
+          "Entregamos piedra, tierra de relleno, tierra vegetal y nivelación en Horn Lake y 50 millas a la redonda."
+        )}
+      />
 
       {/* ── GET STARTED TODAY CTA BANNER ───────────────────────────────── */}
       <section className="py-16 sm:py-20 bg-[#2E7D32] text-white relative overflow-hidden">

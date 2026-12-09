@@ -1,27 +1,27 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, ArrowRight, Sparkles, Scissors, Trees, Truck, Building2, X, ZoomIn, Camera, Star } from "lucide-react";
-import g1 from "@/assets/gallery/galler1.webp";
-import g2 from "@/assets/gallery/galler2.webp";
-import g3 from "@/assets/gallery/gallery.jpg";
-import g4 from "@/assets/gallery/gallery1.webp";
-import g5 from "@/assets/gallery/gallery3.webp";
-import g6 from "@/assets/gallery/gallery4.webp";
-import g7 from "@/assets/gallery/gallery5.jpg";
-import g8 from "@/assets/gallery/gallery6.webp";
-import g9 from "@/assets/gallery/gallery7.webp";
-import g10 from "@/assets/gallery/gallery8.jpg";
-import g11 from "@/assets/gallery/gallery9.jpeg";
-import g12 from "@/assets/gallery/gallery10.jpg";
-import g13 from "@/assets/gallery/gallery11.webp";
-import g14 from "@/assets/gallery/gallery12.jpg";
-import g15 from "@/assets/gallery/gallery13.jpg";
-import g16 from "@/assets/gallery/gallery14.webp";
-import g17 from "@/assets/gallery/gallery15.webp";
-import img1 from "@/assets/gallery/images.jpeg";
-import img2 from "@/assets/gallery/images (2).jpeg";
-import img3 from "@/assets/gallery/images (3).jpeg";
-import img4 from "@/assets/gallery/images (4).jpeg";
+import g1 from "@/assets/gallery/horn-lake-weekly-lawn-mowing.webp";
+import g2 from "@/assets/gallery/southaven-commercial-lawn-maintenance.webp";
+import g3 from "@/assets/gallery/olive-branch-yard-cleanup-transformation.webp";
+import g4 from "@/assets/gallery/horn-lake-lawn-edging-striping.webp";
+import g5 from "@/assets/gallery/memphis-custom-landscaping-mulch-bed.webp";
+import g6 from "@/assets/gallery/hernando-heavy-brush-clearing.webp";
+import g7 from "@/assets/gallery/nesbit-residential-lawn-overhaul.webp";
+import g8 from "@/assets/gallery/horn-lake-storm-tree-removal.webp";
+import g9 from "@/assets/gallery/southaven-tree-branch-shrub-trimming.webp";
+import g10 from "@/assets/gallery/memphis-office-facility-deep-cleaning.webp";
+import g11 from "@/assets/gallery/nesbit-warehouse-agricultural-cleaning.webp";
+import g12 from "@/assets/gallery/horn-lake-commercial-exterior-wash.webp";
+import g13 from "@/assets/gallery/olive-branch-gravel-driveway-grading.webp";
+import g14 from "@/assets/gallery/hernando-lawn-aeration-seeding.webp";
+import g15 from "@/assets/gallery/southaven-shrub-pruning-garden-bed.webp";
+import g16 from "@/assets/gallery/horn-lake-hazard-tree-removal.webp";
+import g17 from "@/assets/gallery/memphis-commercial-office-sanitization.webp";
+import img1 from "@/assets/gallery/horn-lake-residential-grass-cutting.webp";
+import img2 from "@/assets/gallery/southaven-seasonal-leaf-debris-cleanup.webp";
+import img3 from "@/assets/gallery/olive-branch-fence-line-brush-care.webp";
+import img4 from "@/assets/gallery/horn-lake-commercial-grounds-care.webp";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/useLanguage";
 import { Link } from "@tanstack/react-router";
@@ -346,13 +346,39 @@ export function Projects({ isLanding = false }: { isLanding?: boolean }) {
               </p>
             </div>
 
-            <button
-              type="button"
+            <Link
+              to="/free-quote"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-[#FFD54F] border border-[#D4AF37]/50 text-[11px] font-black uppercase tracking-widest rounded-full px-6 py-3.5 transition-all duration-300 shadow-lg hover:scale-[1.03] active:scale-[0.97] shrink-0 self-start lg:self-auto cursor-pointer"
             >
               {t("Get Free Quote", "Solicitar Cotización Gratis")} <ArrowRight className="h-4 w-4" />
-            </button>
+            </Link>
           </motion.div>
+        )}
+
+        {/* Category Filter Tabs on Gallery page */}
+        {!isLanding && (
+          <div className="flex flex-wrap items-center gap-2 mb-8">
+            {dynamicCats.map((cat) => {
+              const Icon = catIcons[cat as keyof typeof catIcons] || Sparkles;
+              const isSelected = active === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActive(cat)}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer",
+                    isSelected
+                      ? "bg-[#2E7D32] text-[#FFD54F] border border-[#D4AF37]/40 shadow-md"
+                      : "bg-white text-slate-700 border border-slate-200 hover:border-[#2E7D32]/40 hover:text-[#2E7D32]"
+                  )}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{catLabels[cat as keyof typeof catLabels] || cat}</span>
+                </button>
+              );
+            })}
+          </div>
         )}
 
         {/* Landing mini header */}
@@ -417,9 +443,12 @@ export function Projects({ isLanding = false }: { isLanding?: boolean }) {
                 )}>
                   <img
                     src={p.img}
-                    alt={p.title}
+                    alt={`${p.title} in ${p.loc} — Brown Lawn Care & Cleaning Service`}
+                    width={800}
+                    height={600}
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-[1.07] transition-transform duration-700 ease-out"
-                    loading={idx < 5 ? "eager" : "lazy"}
+                    loading="lazy"
                   />
                 </div>
 
@@ -514,13 +543,13 @@ export function Projects({ isLanding = false }: { isLanding?: boolean }) {
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
                   <span className="text-xs font-bold text-slate-400">{lightbox.year}</span>
-                  <button
-                    type="button"
+                  <Link
+                    to="/free-quote"
                     onClick={closeLightbox}
                     className="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-[#FFD54F] border border-[#D4AF37]/40 text-[10px] font-black uppercase tracking-wider px-4 py-2 rounded-full hover:scale-[1.03] transition-transform shadow-md cursor-pointer"
                   >
                     {t("Get a Quote", "Cotizar")} <ArrowRight className="h-3 w-3" />
-                  </button>
+                  </Link>
                 </div>
               </div>
             </motion.div>

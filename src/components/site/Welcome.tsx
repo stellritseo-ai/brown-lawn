@@ -1,8 +1,9 @@
 import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import welcomeImg from "@/assets/about-hero-landscaping.png";
+import welcomeImg from "@/assets/about-hero-landscaping.webp";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LazyVideo, VIDEO } from "./LazyVideo";
 
 const TinySparkleIcon = () => (
   <svg className="w-3.5 h-3.5 text-[#2E7D32] fill-[#2E7D32] shrink-0" viewBox="0 0 24 24">
@@ -98,17 +99,14 @@ export function Welcome() {
               <div className="absolute inset-0 bg-gradient-to-tr from-[#2E7D32]/0 via-[#2E7D32]/0 to-[#D4AF37]/15 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-10" />
 
               {/* Video Element */}
-              <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                poster={welcomeImg}
-                className="w-full h-full object-cover rounded-[24px] select-none transition-transform duration-700 group-hover:scale-105"
-              >
-                <source src="https://res.cloudinary.com/ki6vfkhw/video/upload/v1787693256/welcome.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
+              <div className="relative w-full h-full rounded-[24px] overflow-hidden">
+                <LazyVideo
+                  mp4={VIDEO.welcomeMp4}
+                  poster={welcomeImg}
+                  alt="Brown Lawn Care crew maintaining a landscaped property in Horn Lake, MS"
+                  className="w-full h-full object-cover rounded-[24px] select-none transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
 
               {/* Top Floating Glass Badge */}
               <div className="absolute top-5 left-5 z-20 flex items-center gap-2 bg-white/90 backdrop-blur-md border border-[#D4AF37]/40 px-3.5 py-2 rounded-2xl shadow-md select-none">

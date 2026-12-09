@@ -596,15 +596,15 @@ export async function handleApiRequest(request: Request): Promise<Response | nul
     // ── /api/settings ──
     if (pathname === "/api/settings") {
       const defaultSettings = {
-        alertEmail: "eva@stellrit.com",
-        officePhone: "(786) 307-5933",
-        smsTemplate: "Hi {Name}, thank you for contacting R&E Electrical Contractor Corp! An electrician will contact you during the {Time} to discuss your {Type} project.",
+        alertEmail: "royleebrown@ymail.com",
+        officePhone: "(662) 571-1048",
+        smsTemplate: "Hi {Name}, thank you for contacting Brown Lawn Care & Cleaning Service, LLC! Our team will contact you during the {Time} to discuss your {Type} request.",
         emailAlert: true,
         smsAlert: true,
         maintenanceMode: false,
-        weekdays: "8:00 AM - 5:00 PM",
-        saturdays: "8:00 AM - 5:00 PM",
-        sundays: "Closed (Emergency 24/7)"
+        weekdays: "7:00 AM - 6:00 PM",
+        saturdays: "7:00 AM - 6:00 PM",
+        sundays: "Closed"
       };
 
       if (method === "GET") {

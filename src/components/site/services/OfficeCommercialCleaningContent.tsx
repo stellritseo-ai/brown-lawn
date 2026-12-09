@@ -44,10 +44,38 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 
-import serviceOfficeCleaning from "@/assets/service-office-cleaning.png";
-import serviceCommercialCleaning from "@/assets/service-commercial-cleaning.png";
-import aboutCommercialInterior from "@/assets/about-commercial-interior.png";
+import serviceOfficeCleaning from "@/assets/service-office-cleaning.webp";
+import serviceCommercialCleaning from "@/assets/service-commercial-cleaning.webp";
+import aboutCommercialInterior from "@/assets/about-commercial-interior.webp";
 import bbbLogo from "@/assets/bbb.svg";
+import galleryClean1 from "@/assets/gallery/memphis-office-facility-deep-cleaning.webp";
+import galleryClean2 from "@/assets/gallery/memphis-commercial-office-sanitization.webp";
+import galleryClean3 from "@/assets/gallery/horn-lake-commercial-exterior-wash.webp";
+import { FaqAccordion } from "../FaqAccordion";
+import { ServiceAreasLinksCard } from "../ServiceAreasLinksCard";
+
+export const OFFICE_CLEANING_FAQS = [
+  {
+    q: "What commercial facilities do you clean in Horn Lake, MS and Memphis, TN?",
+    a: "We provide recurring contract cleaning for corporate offices, doctor and medical clinics, dental practices, retail stores, banks, schools, churches, and commercial properties across DeSoto County and Shelby County.",
+  },
+  {
+    q: "Can you perform office and medical facility cleaning after business hours?",
+    a: "Yes. Most commercial clients schedule evening or weekend janitorial service so staff and visitors arrive to a sanitized workspace with zero daytime disruption.",
+  },
+  {
+    q: "Do you offer daily, weekly, or bi-weekly commercial janitorial schedules?",
+    a: "Yes. We customize janitorial plans to your foot traffic and budget — including daily, 3-day weekly, weekly, bi-weekly, and one-time commercial deep cleaning.",
+  },
+  {
+    q: "Do you provide VCT floor stripping, waxing, and commercial carpet extraction?",
+    a: "Yes. Beyond routine janitorial upkeep, we provide commercial floor stripping, acrylic waxing, high-speed burnishing, tile and grout scrubbing, and hot-water carpet extraction.",
+  },
+  {
+    q: "Do you bring all commercial cleaning supplies and equipment?",
+    a: "Yes. We provide our own commercial vacuums, microfiber systems, floor care equipment, and EPA-registered disinfectants, and can also manage restroom supply restocking.",
+  },
+];
 
 export function OfficeCommercialCleaningContent() {
   const { t } = useLanguage();
@@ -215,11 +243,17 @@ export function OfficeCommercialCleaningContent() {
   ];
 
   const addOns = [
-    { title: t("Lawn Mowing & Groundskeeping", "Cortado de Césped y Terrenos"), desc: t("Maintain commercial exterior grounds & lawn appeal", "Mantenga atractivos los terrenos exteriores comerciales"), icon: Scissors },
-    { title: t("Landscaping & Design", "Paisajismo y Diseño"), desc: t("Enhance commercial entrance beds & flower displays", "Embellezca entradas comerciales y jardineras"), icon: Trees },
-    { title: t("Tree & Brush Clearing", "Remoción de Árboles"), desc: t("Clear overgrown property trees & parking lot brush", "Limpie árboles y maleza en estacionamientos"), icon: Trash2 },
-    { title: t("Gravel & Dirt Work", "Trabajos de Grava y Tierra"), desc: t("Commercial parking lot aggregate repair & grading", "Reparación y nivelación de estacionamientos"), icon: Truck },
-    { title: t("Pressure Washing", "Lavado a Presión"), desc: t("Clean exterior building facades, sidewalks & dumpsters", "Limpie fachadas exteriores, aceras y contenedores"), icon: SprayCan },
+    { title: t("Commercial Lawn Grounds", "Cortado de Césped Comercial"), desc: t("Maintain commercial exterior grounds & lawn appeal", "Mantenga atractivos los terrenos exteriores comerciales"), icon: Scissors, href: "/services/lawn-mowing" },
+    { title: t("Landscaping & Mulching", "Paisajismo y Mantillo"), desc: t("Enhance commercial entrance beds & flower displays", "Embellezca entradas comerciales y jardineras"), icon: Trees, href: "/services/landscaping" },
+    { title: t("Tree & Brush Clearing", "Remoción de Árboles"), desc: t("Clear overgrown property trees & parking lot brush", "Limpie árboles y maleza en estacionamientos"), icon: Trash2, href: "/services/tree-brush-removal" },
+    { title: t("Gravel & Dirt Work", "Trabajos de Grava y Tierra"), desc: t("Commercial parking lot aggregate repair & grading", "Reparación y nivelación de estacionamientos"), icon: Truck, href: "/services/gravel-dirt-work" },
+    { title: t("Warehouse & Residential", "Almacenes y Residencial"), desc: t("Warehouse pressure washing & residential deep cleans", "Lavado a presión de almacenes y hogares"), icon: Home, href: "/services/residential-wire-house-cleaning" },
+  ];
+
+  const recentProjects = [
+    { img: galleryClean1, title: "Office & Commercial Facility Deep Cleaning", loc: "Memphis, TN" },
+    { img: galleryClean2, title: "Scheduled Commercial Sanitization & Floor Care", loc: "Memphis, TN" },
+    { img: galleryClean3, title: "Commercial Property Exterior Wash", loc: "Horn Lake, MS" },
   ];
 
   return (
@@ -246,18 +280,18 @@ export function OfficeCommercialCleaningContent() {
                 <span>{t("Commercial Janitorial & Facility Hygiene", "Servicios Janitorial Comercial e Higiene")}</span>
               </div>
 
-              {/* Title */}
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#111111] tracking-tight leading-[1.15]">
-                {t("Office & Commercial ", "Limpieza de Oficinas y ")}
+              {/* Section Title */}
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#111111] tracking-tight leading-[1.15]">
+                {t("Scheduled Office & ", "Limpieza Programada de Oficinas y ")}
                 <span className="bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] bg-clip-text text-transparent">
-                  {t("Cleaning", "Comercial")}
+                  {t("Commercial Janitorial", "Locales Comerciales")}
                 </span>
-              </h1>
+              </h2>
 
               {/* Subheadline Tagline */}
-              <h2 className="mt-3 text-lg sm:text-xl font-extrabold text-[#2E7D32] tracking-tight">
-                {t("Professional Cleanliness That Makes a Lasting Impression", "Limpieza Profesional Que Causa Una Impresión Duradera")}
-              </h2>
+              <p className="mt-3 text-lg sm:text-xl font-extrabold text-[#2E7D32] tracking-tight">
+                {t("Dependable Office, Medical Clinic & Retail Cleaning in Horn Lake & Memphis", "Limpieza Confiable de Oficinas, Clínicas y Comercios en Horn Lake y Memphis")}
+              </p>
 
               {/* Intro Paragraph */}
               <p className="mt-5 text-slate-700 text-base sm:text-lg leading-relaxed font-medium">
@@ -622,29 +656,48 @@ export function OfficeCommercialCleaningContent() {
             </h2>
           </div>
 
-          <div className="mt-10 space-y-4">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="rounded-2xl bg-[#F7F7F7] border border-slate-200 overflow-hidden transition shadow-2xs"
-                >
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full text-left p-5 flex items-center justify-between gap-4 font-black text-sm sm:text-base text-[#111111] hover:text-[#2E7D32] transition-colors cursor-pointer"
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown className={`w-5 h-5 text-[#D4AF37] shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 font-medium leading-relaxed border-t border-slate-200/60 pt-3">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+          <div className="mt-10">
+            <FaqAccordion faqs={OFFICE_CLEANING_FAQS} groupName="office-cleaning-faq" cardClassName="bg-[#F7F7F7] border border-slate-200" />
+          </div>
+        </div>
+      </section>
+
+      {/* ── RECENT COMMERCIAL CLEANING PROJECTS ────────────────────────── */}
+      <section className="py-16 bg-white border-t border-slate-100">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 text-left">
+            <div>
+              <span className="text-xs font-black uppercase tracking-widest text-[#2E7D32]">
+                {t("Commercial Results", "Resultados Comerciales")}
+              </span>
+              <h2 className="mt-1 text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
+                {t("Recent Office & Commercial Cleaning Projects", "Proyectos Recientes de Limpieza Comercial")}
+              </h2>
+            </div>
+            <Link to="/projects" className="text-xs font-black uppercase tracking-wider text-[#2E7D32] hover:underline inline-flex items-center gap-1.5">
+              {t("View Full Gallery", "Ver Galería Completa")} <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {recentProjects.map((proj) => (
+              <figure key={proj.title} className="rounded-2xl overflow-hidden border border-slate-200 bg-[#F7F7F7] shadow-xs text-left">
+                <img
+                  src={proj.img}
+                  alt={`${proj.title} in ${proj.loc} — Brown Lawn Care & Cleaning Service`}
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-56 object-cover"
+                />
+                <figcaption className="p-4">
+                  <div className="text-sm font-black text-[#111111]">{proj.title}</div>
+                  <div className="text-xs font-semibold text-[#2E7D32] mt-0.5 flex items-center gap-1">
+                    <MapPin className="w-3 h-3" /> {proj.loc}
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
@@ -656,20 +709,24 @@ export function OfficeCommercialCleaningContent() {
             {t("Complete Management", "Gestión Completa")}
           </span>
           <h2 className="mt-4 text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
-            {t("Combine Commercial Cleaning With Exterior Care", "Combine Limpieza Comercial Con Cuidado Exterior")}
+            {t("Combine Commercial Cleaning With Exterior Grounds Care", "Combine Limpieza Comercial Con Cuidado Exterior")}
           </h2>
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-left">
             {addOns.map((add) => {
               const Icon = add.icon;
               return (
-                <div key={add.title} className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#2E7D32] transition shadow-2xs">
-                  <div className="w-9 h-9 rounded-xl bg-[#2E7D32]/10 text-[#2E7D32] flex items-center justify-center mb-3">
+                <Link
+                  key={add.title}
+                  to={add.href as any}
+                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#2E7D32] hover:shadow-md transition shadow-2xs block"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-[#2E7D32]/10 group-hover:bg-[#2E7D32] text-[#2E7D32] group-hover:text-[#FFD54F] flex items-center justify-center mb-3 transition-colors">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h4 className="text-xs font-black text-[#111111]">{add.title}</h4>
+                  <h3 className="text-xs font-black text-[#111111] group-hover:text-[#2E7D32] transition-colors">{add.title}</h3>
                   <p className="text-[11px] text-slate-500 font-semibold mt-1 leading-snug">{add.desc}</p>
-                </div>
+                </Link>
               );
             })}
           </div>
@@ -677,60 +734,13 @@ export function OfficeCommercialCleaningContent() {
       </section>
 
       {/* ── SERVICE AREAS (MS, TN, AR) ─────────────────────────────────── */}
-      <section className="py-16 sm:py-20 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-[#111111] text-white p-8 sm:p-12 border border-[#D4AF37]/30 shadow-2xl relative overflow-hidden">
-            <div aria-hidden className="absolute -right-20 -top-20 w-80 h-80 bg-[#2E7D32]/20 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="text-center max-w-3xl mx-auto relative z-10">
-              <span className="text-xs font-black uppercase tracking-widest text-[#FFD54F] bg-white/10 px-3.5 py-1 rounded-full border border-white/20">
-                {t("Service Radius", "Radio de Servicio")}
-              </span>
-              <h2 className="mt-4 text-2xl sm:text-3xl font-black text-white tracking-tight">
-                {t("Office & Commercial Cleaning Service Areas (50-Mile Radius)", "Áreas de Servicio de Limpieza Comercial (50 Millas)")}
-              </h2>
-              <p className="mt-2 text-slate-300 text-xs sm:text-sm font-medium">
-                {t(
-                  "We provide commercial janitorial, floor care, and deep cleaning services across Horn Lake and a 50-mile radius:",
-                  "Ofrecemos servicios janitorial comercial, cuidado de pisos y limpieza profunda en Horn Lake y 50 millas a la redonda:"
-                )}
-              </p>
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-left relative z-10">
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Mississippi</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  Horn Lake, Southaven, Olive Branch, Hernando, Nesbit, Walls, Tunica, Senatobia, Batesville, Oxford, and surrounding communities.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Tennessee</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  Memphis, Germantown, Bartlett, Collierville, Arlington, and surrounding areas.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Arkansas</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  West Memphis, Marion, and surrounding communities.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ServiceAreasLinksCard
+        heading={t("Office & Commercial Cleaning Service Areas", "Áreas de Servicio de Limpieza Comercial")}
+        description={t(
+          "We deliver scheduled commercial janitorial, medical office sanitization, and floor maintenance across Horn Lake, Southaven, Olive Branch, Memphis, Germantown, Collierville, and West Memphis.",
+          "Ofrecemos servicios janitorial comercial, cuidado de pisos y limpieza profunda en Horn Lake, DeSoto County y Memphis."
+        )}
+      />
 
       {/* ── GET STARTED TODAY CTA BANNER ───────────────────────────────── */}
       <section className="py-16 sm:py-20 bg-[#2E7D32] text-white relative overflow-hidden">

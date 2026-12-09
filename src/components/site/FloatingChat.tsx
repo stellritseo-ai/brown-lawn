@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { io } from "socket.io-client";
 import { createChatSession, sendChatMessage, getChatSessionById, ChatMessage } from "@/lib/leads-store";
 import { toast } from "sonner";
-import logoImg from "@/assets/logo.png";
+import logoImg from "@/assets/logo.webp";
 import { useLanguage } from "@/hooks/useLanguage";
 
 export function FloatingChat() {

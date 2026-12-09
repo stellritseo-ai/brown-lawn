@@ -1,5 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CityPageTemplate } from "@/components/site/CityPageTemplate";
+import { buildCityServiceSchema, buildPageHead } from "@/lib/seo";
+import corMow from "@/assets/gallery/horn-lake-weekly-lawn-mowing.webp";
+import corLandscape from "@/assets/gallery/memphis-custom-landscaping-mulch-bed.webp";
+import corClean from "@/assets/gallery/memphis-commercial-office-sanitization.webp";
 
 const cityData = {
   cityName: "Cordova",
@@ -8,8 +12,22 @@ const cityData = {
   zipCodes: ["38016", "38018"],
   distanceFromHQ: "20 miles",
   isHQ: false,
+  heroTitlePrefix: "Lawn Care, Landscaping & Cleaning Services in ",
   introDescription:
-    "Cordova features a vibrant blend of established subdivisions, modern residential developments, and busy commercial retail centers surrounding the Germantown Parkway corridor. Brown Lawn Care & Cleaning Service LLC provides dependable weekly lawn mowing, mulch installation, shrub trimming, tree thinning, and residential/commercial cleaning in Cordova, TN.",
+    "Cordova blends established residential subdivisions like Countrywood and Riverwood with busy commercial retail and office centers along Germantown Parkway and Macon Road. Brown Lawn Care & Cleaning Service, LLC serves 38016 and 38018 with weekly lawn mowing, dark mulch installation, shrub trimming, and residential/commercial cleaning.",
+  featuredSection: {
+    badge: "Cordova Residential & Retail Property Care",
+    heading: "Weekly Lawn Mowing, Mulching & House Cleaning in Cordova, TN",
+    body: "Busy Cordova homeowners and Germantown Parkway retail managers count on our licensed, insured crew for clean weekly lawn care, sharp sidewalk edging, seasonal flower bed mulching, and move-in/move-out deep cleaning.",
+    highlights: [
+      "Weekly & bi-weekly residential grass cutting, edging & string trimming",
+      "Dark hardwood mulch installation, bed edging & ornamental shrub trimming",
+      "Move-in/move-out residential deep cleaning & carpet steam extraction",
+      "Retail storefront & office janitorial along Germantown Parkway & Macon Rd",
+    ],
+    ctaLabel: "Explore Lawn Mowing Details",
+    ctaHref: "/services/lawn-mowing",
+  },
   localLandmarks: [
     "Historic Old Cordova Country Store area",
     "Germantown Parkway Commercial District",
@@ -25,15 +43,39 @@ const cityData = {
     "Dexter Road",
   ],
   turfAndClimateNotes:
-    "Cordova lawns thrive on consistent weekly mowing and proper aeration. Our crews use commercial-grade zero-turn mowers with sharp blades to promote deep green turf coloration, while our edging equipment ensures sharp lines along concrete sidewalks and driveways.",
-  faqs: [
+    "Cordova subdivision lawns thrive on consistent weekly cutting during warm Memphis-area summers, crisp edging along concrete curbs, and fresh spring hardwood mulch to suppress weeds in front foundation beds.",
+  localProjects: [
     {
-      q: "Do you service residential subdivisions across Cordova, TN?",
-      a: "Yes, we provide weekly and bi-weekly lawn mowing, edging, shrub trimming, and leaf cleanup for homes throughout Cordova.",
+      img: corMow,
+      title: "Weekly Subdivision Lawn Mowing & Edging",
+      service: "Lawn Mowing",
+      alt: "Weekly residential lawn mowing and edging serving Cordova, TN",
     },
     {
-      q: "Do you offer move-in / move-out house cleaning in Cordova?",
-      a: "Yes, our cleaning team provides comprehensive deep cleaning, carpet steam cleaning, and sanitization for Cordova home sellers, buyers, and renters.",
+      img: corLandscape,
+      title: "Landscape Bed Mulching & Detailing",
+      service: "Landscaping",
+      alt: "Dark hardwood mulch installation and bed edging serving Cordova, TN",
+    },
+    {
+      img: corClean,
+      title: "Commercial Office & Retail Sanitization",
+      service: "Commercial Cleaning",
+      alt: "Commercial office and retail cleaning service serving Cordova, TN",
+    },
+  ],
+  faqs: [
+    {
+      q: "Do you offer weekly lawn mowing across Cordova subdivisions (38016 & 38018)?",
+      a: "Yes. We provide weekly and bi-weekly lawn mowing, concrete edging, string trimming, shrub trimming, and leaf cleanup for homes across Cordova.",
+    },
+    {
+      q: "Do you offer move-in and move-out house cleaning in Cordova, TN?",
+      a: "Yes. Our residential cleaning crew handles thorough move-in/move-out deep cleans, kitchen and appliance degreasing, bathroom descaling, and carpet steam extraction.",
+    },
+    {
+      q: "Do you service commercial offices and retail spaces along Germantown Parkway?",
+      a: "Yes. We offer scheduled after-hours office cleaning, restroom sanitization, floor care, and commercial grounds maintenance.",
     },
   ],
   nearbyCities: [
@@ -46,50 +88,32 @@ const cityData = {
 };
 
 function CordovaPage() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Brown Lawn Care & Cleaning Service, LLC - Cordova",
-    "telephone": "+16625711048",
-    "url": "https://www.brownlawncarecleaningservicellc.com/service-areas/cordova-tn",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Cordova",
-      "addressRegion": "TN",
-      "postalCode": "38016",
-      "addressCountry": "US"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "Cordova, TN"
-    }
-  };
+  const schemas = buildCityServiceSchema({
+    cityName: cityData.cityName,
+    stateCode: cityData.stateCode,
+    countyName: cityData.countyName,
+    zipCodes: cityData.zipCodes,
+    path: "/service-areas/cordova-tn",
+    description: cityData.introDescription,
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      {schemas.map((schema, idx) => (
+        <script key={idx} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      ))}
       <CityPageTemplate {...cityData} />
     </>
   );
 }
 
 export const Route = createFileRoute("/service-areas/cordova-tn")({
-  head: () => ({
-    meta: [
-      { title: "Lawn Care & Cleaning Services in Cordova TN | Brown Lawn Care" },
-      { name: "description", content: "Reliable lawn mowing, landscaping, mulch, shrub trimming & house cleaning in Cordova, TN (38016, 38018). Call (662) 571-1048 for free quotes." },
-      { property: "og:title", content: "Lawn Care & Cleaning Services in Cordova TN | Brown Lawn Care" },
-      { property: "og:description", content: "Licensed, insured & bonded lawn care and cleaning services in Cordova, TN. Fast 24-hr estimates." },
-      { property: "og:url", content: "https://www.brownlawncarecleaningservicellc.com/service-areas/cordova-tn" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://www.brownlawncarecleaningservicellc.com/service-areas/cordova-tn" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Lawn Care & Cleaning Services Cordova TN | Brown Lawn Care",
+      description:
+        "Weekly lawn mowing, landscaping, mulch, shrub trimming & move-in house cleaning in Cordova, TN (38016, 38018). Licensed & insured. Call (662) 571-1048.",
+      path: "/service-areas/cordova-tn",
+    }),
   component: CordovaPage,
 });

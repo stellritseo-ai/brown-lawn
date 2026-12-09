@@ -19,7 +19,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import logoImg from "@/assets/logo.png";
+import logoImg from "@/assets/logo.webp";
 import bbbLogo from "@/assets/bbb.svg";
 import { useLanguage } from "@/hooks/useLanguage";
 
@@ -192,7 +192,7 @@ export function Header() {
           {/* ── MOBILE NAVBAR HEADER ───────────────────────────────── */}
           <div className="flex items-center justify-between w-full md:hidden">
             <Link to="/" className="flex items-center shrink-0">
-              <img src={logoImg} alt="Brown Lawn Care Logo" className="h-12 sm:h-14 w-auto object-contain" />
+              <img src={logoImg} alt="Brown Lawn Care & Cleaning Service Logo" width={140} height={56} fetchPriority="high" className="h-12 sm:h-14 w-auto object-contain" />
             </Link>
 
             <div className="flex items-center gap-2">
@@ -222,6 +222,9 @@ export function Header() {
               <img
                 src={logoImg}
                 alt="Brown Lawn Care & Cleaning Service Logo"
+                width={200}
+                height={80}
+                fetchPriority="high"
                 className="h-16 lg:h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
               />
             </Link>
@@ -252,7 +255,7 @@ export function Header() {
                         </Link>
 
                         {/* ── PREMIUM PIXEL-PERFECT SUBMENU DROPDOWN ──────────────── */}
-                        <div className="absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 opacity-0 invisible pointer-events-none group-hover/nav:opacity-100 group-hover/nav:visible group-hover/nav:pointer-events-auto transition-all duration-300 transform group-hover/nav:translate-y-0 translate-y-2">
+                        <div className="absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 opacity-0 invisible pointer-events-none group-hover/nav:opacity-100 group-hover/nav:visible group-hover/nav:pointer-events-auto group-focus-within/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:pointer-events-auto transition-all duration-300 transform group-hover/nav:translate-y-0 group-focus-within/nav:translate-y-0 translate-y-2">
                           <div className="w-[640px] max-w-[calc(100vw-32px)] bg-white border-2 border-[#D4AF37]/50 rounded-[28px] shadow-[0_25px_60px_-15px_rgba(17,17,17,0.25)] p-5 sm:p-6 flex flex-col gap-4.5 relative overflow-hidden backdrop-blur-xl">
 
                             {/* Subtle background glow blobs */}
@@ -381,6 +384,8 @@ export function Header() {
                 <img
                   src={bbbLogo}
                   alt="BBB Accredited Business"
+                  width={110}
+                  height={48}
                   className="h-10 lg:h-12 w-auto object-contain drop-shadow-xs group-hover/bbb:scale-105 transition-transform duration-300"
                 />
               </a>
@@ -425,6 +430,13 @@ export function Header() {
 
                     {servicesOpen && (
                       <div className="ml-4 pl-4 border-l-2 border-[#2E7D32]/30 space-y-1.5 py-1">
+                        <Link
+                          to="/services"
+                          className="flex items-center gap-2.5 py-2 px-2 rounded-xl text-[13px] font-extrabold text-[#2E7D32] hover:bg-[#F7F7F7] transition"
+                        >
+                          <ArrowRight className="h-4 w-4 text-[#2E7D32] shrink-0" />
+                          <span>{t("View All Services", "Ver Todos los Servicios")}</span>
+                        </Link>
                         {serviceLinks.map((srv) => (
                           <Link
                             key={srv.l}

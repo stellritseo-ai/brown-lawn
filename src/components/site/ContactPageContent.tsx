@@ -37,7 +37,34 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { useLanguage } from "@/hooks/useLanguage";
 import { addWebEmail } from "@/lib/leads-store";
+import { trackQuoteSubmission } from "@/lib/analytics";
+import { BBB_PROFILE_URL } from "@/lib/seo";
+import { FaqAccordion } from "./FaqAccordion";
+import { ServiceAreasLinksCard } from "./ServiceAreasLinksCard";
 import bbbLogo from "@/assets/bbb.svg";
+
+export const CONTACT_FAQS = [
+  {
+    q: "What is your response time for quotes?",
+    a: "We respond to all online quote requests within 24 hours. For urgent inquiries or storm emergencies, call our main line at (662) 571-1048 for immediate assistance during business hours.",
+  },
+  {
+    q: "Do you offer free estimates?",
+    a: "Yes! We provide 100% free, no-obligation quotes for all residential, commercial, and agricultural services. You will receive an upfront, itemized estimate with no hidden fees.",
+  },
+  {
+    q: "What is your emergency response time?",
+    a: "We provide emergency dispatch during business hours. Response time depends on location and demand, but we strive to arrive as quickly as possible to secure your property and clear hazards.",
+  },
+  {
+    q: "Can you provide service outside your listed 50-mile area?",
+    a: "We primarily serve Horn Lake and a 50-mile radius across Mississippi, Tennessee, and Arkansas. However, we may be able to accommodate nearby locations depending on project size. Call us to discuss!",
+  },
+  {
+    q: "What forms of payment do you accept?",
+    a: "We accept credit cards, checks, cash, and bank transfers. Details will be provided with your itemized estimate.",
+  },
+];
 
 export function ContactPageContent() {
   const { t } = useLanguage();
@@ -88,6 +115,7 @@ export function ContactPageContent() {
         message: `Property Type: ${propertyType}\nTimeline: ${timeline}\nAddress: ${address}\n\nDescription: ${description}`,
         source: "Contact Page Quote Form"
       });
+      trackQuoteSubmission("Contact Page Form", selectedServices.join(", "));
 
       toast.success(t("We'll respond within 24 hours. For urgent needs, call (662) 571-1048.", "Responderemos dentro de 24 horas. Para urgencias, llame al (662) 571-1048."));
       form.reset();
@@ -170,12 +198,12 @@ export function ContactPageContent() {
             <span>{t("We're Here to Help", "Estamos Aquí Para Ayudarle")}</span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-[#111111] tracking-tight leading-[1.15]">
-            {t("Contact ", "Contacto con ")}
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-[#111111] tracking-tight leading-[1.15]">
+            {t("Get in Touch With ", "Comuníquese Con ")}
             <span className="bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] bg-clip-text text-transparent">
-              {t("Brown Lawn Care & Cleaning Service", "Brown Lawn Care & Cleaning Service")}
+              {t("Our Horn Lake Team", "Nuestro Equipo en Horn Lake")}
             </span>
-          </h1>
+          </h2>
 
           <p className="mt-6 text-slate-700 text-base sm:text-lg leading-relaxed font-medium max-w-3xl mx-auto">
             {t(
@@ -250,31 +278,32 @@ export function ContactPageContent() {
                 </div>
               </div>
 
-              {/* Social Media Card */}
+              {/* Verified Business Credentials Card */}
               <div className="p-6 rounded-3xl bg-[#F7F7F7] border border-slate-200 shadow-xs hover:border-[#2E7D32] transition">
-                <h3 className="text-base font-black text-[#111111] mb-3">{t("Connect On Social Media", "Conéctese en Redes Sociales")}</h3>
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <h3 className="text-base font-black text-[#111111]">{t("Verified Local Business", "Negocio Local Verificado")}</h3>
+                  <img src={bbbLogo} alt="Better Business Bureau Accredited Business" width={72} height={28} loading="lazy" className="h-7 w-auto object-contain" />
+                </div>
                 <p className="text-xs text-slate-600 font-medium mb-4">
-                  {t("Follow us for project photos, seasonal maintenance tips, and updates:", "Síganos para ver fotos de proyectos y consejos de temporada:")}
+                  {t("View our Better Business Bureau profile or browse our dedicated city service pages:", "Consulte nuestro perfil de BBB o solicite una cotización detallada:")}
                 </p>
-                <div className="flex gap-3">
+                <div className="flex flex-col gap-2.5">
                   <a
-                    href="https://facebook.com"
+                    href={BBB_PROFILE_URL}
                     target="_blank"
-                    rel="noreferrer"
-                    className="flex-1 py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-xs font-black text-[#111111] hover:border-[#2E7D32] hover:text-[#2E7D32] transition flex items-center justify-center gap-2 shadow-2xs"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-xs font-black text-[#111111] hover:border-[#2E7D32] hover:text-[#2E7D32] transition flex items-center justify-center gap-2 shadow-2xs"
                   >
-                    <Facebook className="w-4 h-4 text-[#1877F2]" />
-                    <span>Facebook</span>
+                    <ShieldCheck className="w-4 h-4 text-[#2E7D32]" />
+                    <span>{t("BBB Accredited Profile", "Perfil Acreditado en BBB")}</span>
                   </a>
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex-1 py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-xs font-black text-[#111111] hover:border-[#2E7D32] hover:text-[#2E7D32] transition flex items-center justify-center gap-2 shadow-2xs"
+                  <Link
+                    to="/service-areas/horn-lake-ms"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#2E7D32]/10 border border-[#2E7D32]/30 text-xs font-black text-[#2E7D32] hover:bg-[#2E7D32] hover:text-white transition flex items-center justify-center gap-2"
                   >
-                    <Instagram className="w-4 h-4 text-[#E4405F]" />
-                    <span>Instagram</span>
-                  </a>
+                    <MapPin className="w-4 h-4" />
+                    <span>{t("Horn Lake, MS Lawn Care Services", "Servicios en Horn Lake, MS")}</span>
+                  </Link>
                 </div>
               </div>
 
@@ -319,28 +348,28 @@ export function ContactPageContent() {
                       <Label htmlFor="fullName" className="text-xs font-black uppercase tracking-wider text-slate-700">
                         {t("Full Name (required)", "Nombre Completo (requerido)")}
                       </Label>
-                      <Input id="fullName" required placeholder="Roy Brown" className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
+                      <Input id="fullName" autoComplete="name" required placeholder={t("Your full name", "Su nombre completo")} className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
                     </div>
 
                     <div>
                       <Label htmlFor="phoneNumber" className="text-xs font-black uppercase tracking-wider text-slate-700">
                         {t("Phone Number (required)", "Número de Teléfono (requerido)")}
                       </Label>
-                      <Input id="phoneNumber" type="tel" required placeholder="(662) 571-1048" className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
+                      <Input id="phoneNumber" type="tel" autoComplete="tel" required placeholder={t("Your phone number", "Su número de teléfono")} className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
                     </div>
 
                     <div>
                       <Label htmlFor="emailAddress" className="text-xs font-black uppercase tracking-wider text-slate-700">
                         {t("Email Address (required)", "Correo Electrónico (requerido)")}
                       </Label>
-                      <Input id="emailAddress" type="email" required placeholder="royleebrown@ymail.com" className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
+                      <Input id="emailAddress" type="email" autoComplete="email" required placeholder="you@example.com" className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
                     </div>
 
                     <div>
                       <Label htmlFor="addressCity" className="text-xs font-black uppercase tracking-wider text-slate-700">
                         {t("Address / City (required)", "Dirección / Ciudad (requerido)")}
                       </Label>
-                      <Input id="addressCity" required placeholder="Horn Lake, MS" className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
+                      <Input id="addressCity" autoComplete="street-address" required placeholder={t("Street address, City, State", "Dirección, Ciudad, Estado")} className="mt-1.5 bg-white border-slate-300 h-11 text-sm font-semibold" />
                     </div>
                   </div>
 
@@ -510,60 +539,13 @@ export function ContactPageContent() {
       </section>
 
       {/* ── SERVICE AREA RADIUS (MS, TN, AR) ──────────────────────────── */}
-      <section className="py-16 sm:py-24 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
-            <span className="text-xs font-black uppercase tracking-widest text-[#2E7D32] bg-[#2E7D32]/10 px-3.5 py-1 rounded-full border border-[#2E7D32]/30">
-              {t("Coverage Radius", "Radio de Cobertura")}
-            </span>
-            <h2 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-black text-[#111111] tracking-tight">
-              {t("Service Area (50-Mile Radius from Horn Lake, MS)", "Área de Servicio (50 Millas desde Horn Lake, MS)")}
-            </h2>
-            <p className="mt-3 text-slate-600 text-sm sm:text-base font-medium">
-              {t(
-                "Based in Horn Lake, MS, we proudly serve communities across Mississippi, Tennessee, and Arkansas:",
-                "Con sede en Horn Lake, MS, servimos con orgullo a comunidades en Mississippi, Tennessee y Arkansas:"
-              )}
-            </p>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <div className="p-6 rounded-3xl bg-[#F7F7F7] border border-slate-200 shadow-xs">
-              <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-300">
-                <MapPin className="w-5 h-5 text-[#2E7D32]" />
-                <h3 className="text-base font-black text-[#111111]">Mississippi</h3>
-              </div>
-              <p className="text-xs text-slate-700 font-semibold leading-relaxed">
-                Horn Lake, Southaven, Olive Branch, Hernando, Nesbit, Walls, Tunica, Senatobia, Batesville, Oxford, Lynchburg, Norfolk, Glover, Pleasant Hill, Cormorant, Bridgetown.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-3xl bg-[#F7F7F7] border border-slate-200 shadow-xs">
-              <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-300">
-                <MapPin className="w-5 h-5 text-[#2E7D32]" />
-                <h3 className="text-base font-black text-[#111111]">Tennessee</h3>
-              </div>
-              <p className="text-xs text-slate-700 font-semibold leading-relaxed">
-                Memphis, Germantown, Bartlett, Collierville, Arlington, Eads, Millington.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-3xl bg-[#F7F7F7] border border-slate-200 shadow-xs">
-              <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-300">
-                <MapPin className="w-5 h-5 text-[#2E7D32]" />
-                <h3 className="text-base font-black text-[#111111]">Arkansas</h3>
-              </div>
-              <p className="text-xs text-slate-700 font-semibold leading-relaxed">
-                West Memphis, Marion, and surrounding communities.
-              </p>
-            </div>
-          </div>
-
-          <p className="text-center text-xs font-bold text-slate-500 mt-6">
-            {t("Don't see your city? Give us a call at (662) 571-1048—we may still be able to serve you within our 50-mile radius.", "¿No ve su ciudad? Llámenos al (662) 571-1048, es posible que aún podamos servirle.")}
-          </p>
-        </div>
-      </section>
+      <ServiceAreasLinksCard
+        heading={t("Communities We Serve Across MS, TN & AR", "Áreas de Servicio en MS, TN y AR")}
+        description={t(
+          "Select your community below to view dedicated local lawn care, landscaping, and cleaning service details, or call (662) 571-1048.",
+          "Seleccione su comunidad a continuación para ver detalles de servicio locales o llame al (662) 571-1048."
+        )}
+      />
 
       {/* ── WHY CONTACT US ────────────────────────────────────────────── */}
       <section className="py-16 sm:py-24 bg-[#F7F7F7] border-y border-slate-200">
@@ -674,29 +656,8 @@ export function ContactPageContent() {
             </h2>
           </div>
 
-          <div className="mt-10 space-y-4">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="rounded-2xl bg-white border border-slate-200 overflow-hidden transition shadow-2xs"
-                >
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full text-left p-5 flex items-center justify-between gap-4 font-black text-sm sm:text-base text-[#111111] hover:text-[#2E7D32] transition-colors cursor-pointer"
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown className={`w-5 h-5 text-[#D4AF37] shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 font-medium leading-relaxed border-t border-slate-100 pt-3">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+          <div className="mt-10">
+            <FaqAccordion faqs={faqs} groupName="contact-faq" cardClassName="bg-white border border-slate-200" />
           </div>
         </div>
       </section>

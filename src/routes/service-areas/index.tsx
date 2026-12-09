@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ServiceArea as ServiceAreaMapSection } from "@/components/site/ServiceArea";
 import { useLanguage } from "@/hooks/useLanguage";
+import { buildBreadcrumbSchema, buildLocalBusinessSchema, buildPageHead } from "@/lib/seo";
 
 const mississippiCities = [
   { name: "Horn Lake (HQ)", slug: "horn-lake-ms", zip: "38637", desc: "Company headquarters. Full lawn care, mowing, mulch, tree clearing, gravel, and cleaning.", hq: true },
@@ -40,53 +41,12 @@ const arkansasCities = [
 function ServiceAreasIndex() {
   const { t } = useLanguage();
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.brownlawncarecleaningservicellc.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Service Areas",
-        "item": "https://www.brownlawncarecleaningservicellc.com/service-areas"
-      }
-    ]
-  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Service Areas", path: "/service-areas" },
+  ]);
 
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "name": "Brown Lawn Care & Cleaning Service, LLC",
-    "telephone": "+16625711048",
-    "url": "https://www.brownlawncarecleaningservicellc.com/service-areas",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Alden Lake Dr W",
-      "addressLocality": "Horn Lake",
-      "addressRegion": "MS",
-      "postalCode": "38637",
-      "addressCountry": "US"
-    },
-    "areaServed": [
-      { "@type": "City", "name": "Horn Lake, MS" },
-      { "@type": "City", "name": "Southaven, MS" },
-      { "@type": "City", "name": "Olive Branch, MS" },
-      { "@type": "City", "name": "Hernando, MS" },
-      { "@type": "City", "name": "Walls, MS" },
-      { "@type": "City", "name": "Nesbit, MS" },
-      { "@type": "City", "name": "Memphis, TN" },
-      { "@type": "City", "name": "Collierville, TN" },
-      { "@type": "City", "name": "Germantown, TN" },
-      { "@type": "City", "name": "Cordova, TN" },
-      { "@type": "City", "name": "West Memphis, AR" }
-    ]
-  };
+  const localBusinessSchema = buildLocalBusinessSchema();
 
   return (
     <>
@@ -302,19 +262,12 @@ function ServiceAreasIndex() {
 }
 
 export const Route = createFileRoute("/service-areas/")({
-  head: () => ({
-    meta: [
-      { title: "Service Areas | Brown Lawn Care & Cleaning Service LLC" },
-      { name: "description", content: "Explore our 50-mile service radius across Mississippi, Tennessee, and Arkansas. Serving Horn Lake, Southaven, Olive Branch, Hernando, Memphis, and beyond." },
-      { property: "og:title", content: "Service Areas | Brown Lawn Care & Cleaning Service LLC" },
-      { property: "og:description", content: "Explore our 50-mile service radius across Mississippi, Tennessee, and Arkansas." },
-      { property: "og:url", content: "https://www.brownlawncarecleaningservicellc.com/service-areas" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://www.brownlawncarecleaningservicellc.com/service-areas" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Service Areas: Horn Lake, DeSoto County & Memphis TN",
+      description:
+        "See our verified service areas across Horn Lake, Southaven, Olive Branch, Hernando, Walls, Nesbit, Memphis, Collierville, Germantown, Cordova & West Memphis.",
+      path: "/service-areas",
+    }),
   component: ServiceAreasIndex,
 });

@@ -1,5 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CityPageTemplate } from "@/components/site/CityPageTemplate";
+import { buildCityServiceSchema, buildPageHead } from "@/lib/seo";
+import hernBrush from "@/assets/gallery/hernando-heavy-brush-clearing.webp";
+import hernSeed from "@/assets/gallery/hernando-lawn-aeration-seeding.webp";
+import hernGravel from "@/assets/gallery/olive-branch-gravel-driveway-grading.webp";
 
 const cityData = {
   cityName: "Hernando",
@@ -8,11 +12,25 @@ const cityData = {
   zipCodes: ["38632"],
   distanceFromHQ: "9 miles",
   isHQ: false,
+  heroTitlePrefix: "Lawn Care, Brush Clearing & Gravel Work in ",
   introDescription:
-    "As the historic county seat of DeSoto County, Hernando features beautiful tree-lined historic neighborhoods surrounding the Courthouse Square as well as scenic rural acreage properties. Brown Lawn Care & Cleaning Service LLC provides dependable weekly lawn mowing, brush clearing, gravel driveway maintenance, landscape enhancement, and office cleaning throughout Hernando.",
+    "As the historic seat of DeSoto County, Hernando combines charming town homes around the Courthouse Square with spacious multi-acre rural homesteads. Brown Lawn Care & Cleaning Service, LLC serves 38632 with dependable weekly lawn mowing, heavy brush clearing, gravel driveway regrading, landscaping, and commercial maintenance.",
+  featuredSection: {
+    badge: "Hernando Residential, Acreage & Commercial Care",
+    heading: "Weekly Lawn Mowing, Heavy Brush Clearing & Driveway Grading in Hernando, MS",
+    body: "Whether you have a manicured yard in Hernando Hills or a rolling acreage property with a long gravel lane and overgrown back fence line, our crew brings the right commercial mowers, brush cutters, and grading attachments for clean, lasting results.",
+    highlights: [
+      "Weekly residential & commercial lawn mowing along Commerce St & McIngvale Rd",
+      "Heavy brush clearing, briar removal & fence-line reclamation for acreage lots",
+      "Gravel driveway washout repair, crown regrading & screened topsoil delivery",
+      "Dark hardwood mulch beds, shrub shaping & seasonal property cleanups",
+      "Commercial janitorial & storefront cleaning near Historic Hernando Square",
+    ],
+    ctaLabel: "Explore Tree & Brush Clearing",
+    ctaHref: "/services/tree-brush-removal",
+  },
   localLandmarks: [
     "Historic DeSoto County Courthouse Square",
-    "Hernando Memorial Cemetery grounds",
     "Conger Park & Renasant Park",
     "Commerce Street Business District",
     "Hernando Hills & McIngvale Subdivisions",
@@ -26,19 +44,47 @@ const cityData = {
     "Byhalia Road",
   ],
   turfAndClimateNotes:
-    "Hernando properties range from tight historic town lots to multi-acre residential parcels with rolling terrain. Our heavy-duty mowing equipment, topsoil grading attachments, and tree trimming chainsaws handle both manicured turf maintenance and rough brush clearing with equal precision.",
+    "Hernando's rolling lots and wooded edges demand attentive mowing heights on slopes, reliable storm limb cleanup, and proper gravel driveway crowning to withstand heavy Mid-South rainstorms.",
+  localProjects: [
+    {
+      img: hernBrush,
+      title: "Heavy-Duty Brush Clearing in Hernando, MS",
+      service: "Brush Removal",
+      alt: "Heavy-duty overgrown brush clearing project in Hernando, MS",
+    },
+    {
+      img: hernSeed,
+      title: "Lawn Care & Turf Seeding in Hernando, MS",
+      service: "Lawn Care",
+      alt: "Lawn care, soil prep, and turf seeding project in Hernando, MS",
+    },
+    {
+      img: hernGravel,
+      title: "Gravel Driveway Grading & Stone Spreading",
+      service: "Gravel & Dirt Work",
+      alt: "Gravel driveway leveling and stone spreading serving Hernando, MS",
+    },
+  ],
+  localTestimonials: [
+    {
+      text: "We use Brown for our commercial property on a weekly basis — mowing, landscaping, and seasonal cleanups. Consistently on time and always professional. Highly recommend for any business property.",
+      name: "Diana K.",
+      role: "Property Manager · Hernando, MS",
+      service: "Commercial Maintenance",
+    },
+  ],
   faqs: [
     {
-      q: "Do you service rural and acreage properties around Hernando, MS?",
-      a: "Yes, we have commercial equipment specially suited for multi-acre properties, long gravel driveways, perimeter fence line trimming, and pasture brush cutting.",
+      q: "Do you service rural and multi-acre properties around Hernando, MS?",
+      a: "Yes. We service both town lots near the Courthouse Square and multi-acre Hernando properties with commercial mowers, brush clearing, fence-line trimming, and gravel driveway grading.",
     },
     {
-      q: "Can you regrade gravel driveways after heavy rains in Hernando?",
-      a: "Yes, we specialize in gravel driveway leveling, pothole filling, washout grading, and fresh stone delivery across Hernando.",
+      q: "Can you repair washed-out gravel driveways after heavy rains in Hernando?",
+      a: "Yes. We fill ruts and potholes, regrade the driveway crown for proper runoff, and spread fresh compacted crushed limestone.",
     },
     {
-      q: "Do you clean offices and storefronts near the Hernando Square?",
-      a: "Yes, we provide commercial janitorial cleaning, floor waxing, and routine office maintenance for businesses in the Hernando commercial district.",
+      q: "Do you offer commercial lawn maintenance and office cleaning in Hernando?",
+      a: "Yes. We provide recurring weekly commercial lawn maintenance and office janitorial care for Hernando businesses and property managers.",
     },
   ],
   nearbyCities: [
@@ -51,50 +97,32 @@ const cityData = {
 };
 
 function HernandoPage() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Brown Lawn Care & Cleaning Service, LLC - Hernando",
-    "telephone": "+16625711048",
-    "url": "https://www.brownlawncarecleaningservicellc.com/service-areas/hernando-ms",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Hernando",
-      "addressRegion": "MS",
-      "postalCode": "38632",
-      "addressCountry": "US"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "Hernando, MS"
-    }
-  };
+  const schemas = buildCityServiceSchema({
+    cityName: cityData.cityName,
+    stateCode: cityData.stateCode,
+    countyName: cityData.countyName,
+    zipCodes: cityData.zipCodes,
+    path: "/service-areas/hernando-ms",
+    description: cityData.introDescription,
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      {schemas.map((schema, idx) => (
+        <script key={idx} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      ))}
       <CityPageTemplate {...cityData} />
     </>
   );
 }
 
 export const Route = createFileRoute("/service-areas/hernando-ms")({
-  head: () => ({
-    meta: [
-      { title: "Lawn Care & Landscaping in Hernando MS | Brown Lawn Care" },
-      { name: "description", content: "Reliable lawn mowing, landscaping, gravel driveway repair, brush clearing & commercial cleaning in Hernando, MS (38632). Call (662) 571-1048 for free quotes." },
-      { property: "og:title", content: "Lawn Care & Landscaping in Hernando MS | Brown Lawn Care" },
-      { property: "og:description", content: "Licensed, insured & bonded lawn care, landscaping & cleaning in Hernando, MS. Fast 24-hr estimates." },
-      { property: "og:url", content: "https://www.brownlawncarecleaningservicellc.com/service-areas/hernando-ms" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://www.brownlawncarecleaningservicellc.com/service-areas/hernando-ms" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Lawn Care, Brush & Gravel Hernando MS | Brown Lawn Care",
+      description:
+        "Weekly lawn mowing, commercial grounds, heavy brush clearing, gravel driveway repair & office cleaning in Hernando, MS (38632). Call (662) 571-1048.",
+      path: "/service-areas/hernando-ms",
+    }),
   component: HernandoPage,
 });

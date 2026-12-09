@@ -105,7 +105,7 @@ import {
   DashboardNotification
 } from "@/lib/leads-store";
 import { toast } from "sonner";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.webp";
 
 const formatChatTime = (timestamp: string) => {
   if (!timestamp) return "";

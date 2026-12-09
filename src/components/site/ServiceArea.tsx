@@ -1,24 +1,21 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { MapPin, Phone, ArrowRight, Navigation, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 
 const areasData = [
-  { name: "Horn Lake", x: "50%", y: "45%", primary: true },
-  { name: "Southaven", x: "55%", y: "38%" },
-  { name: "Olive Branch", x: "65%", y: "40%" },
-  { name: "Memphis, TN", x: "52%", y: "25%" },
-  { name: "Hernando", x: "50%", y: "58%" },
-  { name: "Nesbit", x: "46%", y: "52%" },
-  { name: "Walls", x: "35%", y: "42%" },
-  { name: "Tunica", x: "28%", y: "68%" },
-  { name: "Collierville", x: "72%", y: "30%" },
-  { name: "Germantown", x: "62%", y: "28%" },
-  { name: "Bartlett", x: "58%", y: "18%" },
-  { name: "Senatobia", x: "48%", y: "72%" },
-  { name: "Batesville", x: "42%", y: "82%" },
-  { name: "Oxford", x: "65%", y: "85%" },
-  { name: "West Memphis, AR", x: "32%", y: "26%" },
+  { name: "Horn Lake, MS", slug: "horn-lake-ms", x: "50%", y: "45%", primary: true },
+  { name: "Southaven, MS", slug: "southaven-ms", x: "55%", y: "38%" },
+  { name: "Olive Branch, MS", slug: "olive-branch-ms", x: "65%", y: "40%" },
+  { name: "Memphis, TN", slug: "memphis-tn", x: "52%", y: "25%" },
+  { name: "Hernando, MS", slug: "hernando-ms", x: "50%", y: "58%" },
+  { name: "Nesbit, MS", slug: "nesbit-ms", x: "46%", y: "52%" },
+  { name: "Walls, MS", slug: "walls-ms", x: "35%", y: "42%" },
+  { name: "Collierville, TN", slug: "collierville-tn", x: "72%", y: "30%" },
+  { name: "Germantown, TN", slug: "germantown-tn", x: "62%", y: "28%" },
+  { name: "Cordova, TN", slug: "cordova-tn", x: "64%", y: "19%" },
+  { name: "West Memphis, AR", slug: "west-memphis-ar", x: "32%", y: "26%" },
 ];
 
 const statCards = [
@@ -86,18 +83,17 @@ export function ServiceArea() {
               ))}
             </div>
 
-            {/* Area chips */}
+            {/* Area chips — clickable links to dedicated city pages */}
             <div className="flex flex-wrap gap-2">
               {areasData.map((a) => {
                 const isActive = hoveredArea === a.name;
                 return (
-                  <motion.div
-                    key={a.name}
+                  <Link
+                    key={a.slug}
+                    to={`/service-areas/${a.slug}` as any}
                     onMouseEnter={() => setHoveredArea(a.name)}
                     onMouseLeave={() => setHoveredArea(null)}
-                    whileHover={{ scale: 1.04, y: -1 }}
-                    transition={{ duration: 0.15 }}
-                    className={`flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider rounded-xl py-1.5 px-3 cursor-pointer border transition-all duration-200 ${
+                    className={`flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider rounded-xl py-1.5 px-3 cursor-pointer border transition-all duration-200 hover:-translate-y-0.5 ${
                       isActive
                         ? "bg-[#2E7D32] border-[#D4AF37]/50 text-[#FFD54F] shadow-md"
                         : a.primary
@@ -110,7 +106,7 @@ export function ServiceArea() {
                     {a.primary && !isActive && (
                       <span className="ml-0.5 text-[8px] font-black bg-[#2E7D32] text-[#FFD54F] px-1.5 py-0.5 rounded-full">HQ</span>
                     )}
-                  </motion.div>
+                  </Link>
                 );
               })}
             </div>
@@ -154,6 +150,7 @@ export function ServiceArea() {
 
               {/* Google Map */}
               <iframe
+                title="Brown Lawn Care and Cleaning Service 50-mile coverage map centered on Horn Lake, MS"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d104595.67493214!2d-90.0463!3d34.9545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87d581fb620023a9%3A0xd6e54522a76f2f27!2sHorn%20Lake%2C%20MS!5e0!3m2!1sen!2s!4v1782259191322!5m2!1sen!2s"
                 className="absolute inset-0 w-full h-full opacity-70 grayscale invert contrast-[1.15] brightness-[0.8] pointer-events-none"
                 style={{ border: 0 }}

@@ -34,14 +34,15 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { Counter } from "./Counter";
+import { ServiceAreasLinksCard } from "./ServiceAreasLinksCard";
 
-import aboutHeroLandscaping from "@/assets/about-hero-landscaping.png";
-import aboutCommercialInterior from "@/assets/about-commercial-interior.png";
-import aboutEstateYard from "@/assets/about-estate-yard.png";
-import serviceLandscaping from "@/assets/service-landscaping.png";
-import serviceCommercialCleaning from "@/assets/service-commercial-cleaning.png";
-import serviceTreeRemoval from "@/assets/service-tree-removal.png";
-import serviceGravel from "@/assets/service-gravel.png";
+import aboutHeroLandscaping from "@/assets/about-hero-landscaping.webp";
+import aboutCommercialInterior from "@/assets/about-commercial-interior.webp";
+import aboutEstateYard from "@/assets/about-estate-yard.webp";
+import serviceLandscaping from "@/assets/service-landscaping.webp";
+import serviceCommercialCleaning from "@/assets/service-commercial-cleaning.webp";
+import serviceTreeRemoval from "@/assets/service-tree-removal.webp";
+import serviceGravel from "@/assets/service-gravel.webp";
 import bbbLogo from "@/assets/bbb.svg";
 
 export function AboutPageContent() {
@@ -191,6 +192,7 @@ export function AboutPageContent() {
   const serviceCategories = {
     lawn: {
       title: t("Lawn Care Services", "Servicios de Cuidado de Césped"),
+      href: "/services/lawn-mowing",
       icon: Scissors,
       image: serviceLandscaping,
       items: [
@@ -202,6 +204,7 @@ export function AboutPageContent() {
     },
     landscaping: {
       title: t("Landscaping & Design", "Paisajismo y Diseño"),
+      href: "/services/landscaping",
       icon: Trees,
       image: aboutEstateYard,
       items: [
@@ -213,6 +216,7 @@ export function AboutPageContent() {
     },
     tree: {
       title: t("Tree Care & Land Clearing", "Cuidado de Árboles y Limpieza"),
+      href: "/services/tree-brush-removal",
       icon: Trash2,
       image: serviceTreeRemoval,
       items: [
@@ -224,6 +228,7 @@ export function AboutPageContent() {
     },
     cleaning: {
       title: t("Commercial & Residential Cleaning", "Limpieza Comercial y Residencial"),
+      href: "/services/office-commercial-cleaning",
       icon: CleaningIcon,
       image: serviceCommercialCleaning,
       items: [
@@ -234,7 +239,8 @@ export function AboutPageContent() {
       ],
     },
     specialized: {
-      title: t("Specialized Property Services", "Servicios Especializados"),
+      title: t("Gravel & Dirt Work", "Trabajos de Grava y Tierra"),
+      href: "/services/gravel-dirt-work",
       icon: Truck,
       image: serviceGravel,
       items: [
@@ -286,12 +292,12 @@ export function AboutPageContent() {
               </div>
 
               {/* Title */}
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#111111] tracking-tight leading-[1.15]">
-                {t("About Brown Lawn Care & ", "Acerca de Brown Lawn Care & ")}
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#111111] tracking-tight leading-[1.15]">
+                {t("Family-Owned Craftsmanship Rooted in ", "Artesanía Familiar Arraigada en ")}
                 <span className="bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] bg-clip-text text-transparent">
-                  {t("Cleaning Service, LLC", "Cleaning Service, LLC")}
+                  {t("Horn Lake, MS", "Horn Lake, MS")}
                 </span>
-              </h1>
+              </h2>
 
               {/* Lead Paragraph */}
               <p className="mt-6 text-slate-700 text-base sm:text-lg leading-relaxed font-medium">
@@ -606,10 +612,10 @@ export function AboutPageContent() {
 
                 <div className="mt-8">
                   <Link
-                    to="/services"
+                    to={serviceCategories[activeCategory].href as any}
                     className="inline-flex items-center gap-2 bg-[#2E7D32] hover:bg-[#1B5E20] text-[#FFD54F] text-xs font-black uppercase tracking-wider px-6 py-3 rounded-full border border-[#D4AF37]/50 shadow-md transition"
                   >
-                    <span>{t("Explore Detailed Services", "Explorar Detalles de Servicios")}</span>
+                    <span>{t(`Explore ${serviceCategories[activeCategory].title}`, "Explorar Detalles de Servicios")}</span>
                     <ArrowRight className="w-4 h-4 text-[#FFD54F]" />
                   </Link>
                 </div>
@@ -630,82 +636,14 @@ export function AboutPageContent() {
         </div>
       </section>
 
-      {/* ── AREAS WE SERVE (3 STATES CATEGORIZED) ──────────────────── */}
-      <section className="py-16 sm:py-24 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-[#111111] text-white p-8 sm:p-12 border border-[#D4AF37]/30 shadow-2xl relative overflow-hidden">
-            <div aria-hidden className="absolute -right-20 -bottom-20 w-80 h-80 bg-[#2E7D32]/20 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="text-center max-w-3xl mx-auto relative z-10">
-              <span className="text-xs font-black uppercase tracking-widest text-[#FFD54F] bg-white/10 px-3.5 py-1 rounded-full border border-white/20">
-                {t("Regional Tri-State Coverage", "Cobertura Tri-Estatal Regional")}
-              </span>
-              <h2 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
-                {t("Areas We Serve (50-Mile Radius)", "Áreas Que Servimos (Radio de 50 Millas)")}
-              </h2>
-              <p className="mt-3 text-slate-300 text-sm font-medium">
-                {t(
-                  "Based in Horn Lake, MS, we proudly serve communities across Mississippi, Tennessee, and Arkansas within a 50-mile radius.",
-                  "Con base en Horn Lake, MS, servimos comunidades en Mississippi, Tennessee y Arkansas en un radio de 50 millas."
-                )}
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10 text-left">
-              {/* Mississippi */}
-              <div className="p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md">
-                <div className="flex items-center gap-2 mb-4 pb-2 border-b border-white/15">
-                  <MapPin className="w-5 h-5 text-[#FFD54F]" />
-                  <h3 className="text-lg font-black text-[#FFD54F]">Mississippi</h3>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {areas.ms.map((city) => (
-                    <span key={city} className="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200">
-                      {city}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Tennessee */}
-              <div className="p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md">
-                <div className="flex items-center gap-2 mb-4 pb-2 border-b border-white/15">
-                  <MapPin className="w-5 h-5 text-[#FFD54F]" />
-                  <h3 className="text-lg font-black text-[#FFD54F]">Tennessee</h3>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {areas.tn.map((city) => (
-                    <span key={city} className="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200">
-                      {city}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Arkansas */}
-              <div className="p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md">
-                <div className="flex items-center gap-2 mb-4 pb-2 border-b border-white/15">
-                  <MapPin className="w-5 h-5 text-[#FFD54F]" />
-                  <h3 className="text-lg font-black text-[#FFD54F]">Arkansas</h3>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {areas.ar.map((city) => (
-                    <span key={city} className="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200">
-                      {city}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8 text-center relative z-10">
-              <p className="text-xs text-slate-300 font-semibold italic">
-                "{t("Don't see your city? Give us a call—we may still be able to serve you within our 50-mile radius.", "¿No ve su ciudad? Llámenos, es posible que aún podamos servirle en nuestro radio de 50 millas.")}"
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ── AREAS WE SERVE (3 STATES CATEGORIZED WITH CLICKABLE LINKS) ── */}
+      <ServiceAreasLinksCard
+        heading={t("Areas We Serve Across MS, TN & AR (50-Mile Radius)", "Áreas Que Servimos (Radio de 50 Millas)")}
+        description={t(
+          "Headquartered in Horn Lake, MS, we proudly serve residential and commercial properties across DeSoto County, Shelby County, and Crittenden County.",
+          "Con base en Horn Lake, MS, servimos comunidades en Mississippi, Tennessee y Arkansas en un radio de 50 millas."
+        )}
+      />
 
       {/* ── OUR REPUTATION SPEAKS FOR ITSELF ───────────────────────── */}
       <section className="py-16 sm:py-24 bg-[#F7F7F7] border-t border-slate-200">

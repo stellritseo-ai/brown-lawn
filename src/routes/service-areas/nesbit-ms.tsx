@@ -1,5 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CityPageTemplate } from "@/components/site/CityPageTemplate";
+import { buildCityServiceSchema, buildPageHead } from "@/lib/seo";
+import nesbitLawn from "@/assets/gallery/nesbit-residential-lawn-overhaul.webp";
+import nesbitBarn from "@/assets/gallery/nesbit-warehouse-agricultural-cleaning.webp";
+import nesbitGravel from "@/assets/gallery/olive-branch-gravel-driveway-grading.webp";
 
 const cityData = {
   cityName: "Nesbit",
@@ -8,8 +12,22 @@ const cityData = {
   zipCodes: ["38651"],
   distanceFromHQ: "7 miles",
   isHQ: false,
+  heroTitlePrefix: "Lawn Care, Gravel Driveways & Property Care in ",
   introDescription:
-    "Situated between Southaven and Hernando, Nesbit features quiet rural-suburban neighborhoods, equestrian properties, and multi-acre residential parcels. Brown Lawn Care & Cleaning Service LLC provides dependable weekly lawn mowing, shrub trimming, tree thinning, gravel driveway maintenance, and house cleaning services across Nesbit.",
+    "Situated 7 miles from our Horn Lake headquarters between Southaven and Hernando, Nesbit features peaceful acreage homesteads, wooded residential lots, and agricultural outbuildings along Highway 51 and Pleasant Hill Road. Brown Lawn Care & Cleaning Service, LLC serves 38651 with weekly mowing, gravel driveway installation, tree clearing, and residential/barn cleaning.",
+  featuredSection: {
+    badge: "7 Miles From Horn Lake HQ · Central DeSoto County",
+    heading: "Acreage Lawn Care, Gravel Driveways & Barn Cleaning in Nesbit, MS",
+    body: "Nesbit homeowners appreciate a local, dependable family crew that can handle both finely mowed residential lawns and heavy-duty outdoor maintenance like long gravel lanes, storm limb removal, and barn pressure washing.",
+    highlights: [
+      "Weekly & bi-weekly mowing, edging & trimming for large Nesbit yards",
+      "Gravel driveway installation, pothole repair & compacted limestone grading",
+      "Small tree cutting, branch trimming & storm debris haul-off",
+      "Move-in/move-out house deep cleaning & agricultural barn power washing",
+    ],
+    ctaLabel: "Explore Gravel & Dirt Work",
+    ctaHref: "/services/gravel-dirt-work",
+  },
   localLandmarks: [
     "Pleasant Hill Road Corridor",
     "Nesbit Water Association area",
@@ -23,15 +41,47 @@ const cityData = {
     "Church Road East",
   ],
   turfAndClimateNotes:
-    "Nesbit's rolling topography and mix of open turf and wooded tree canopies require attentive lawn mowing schedules and seasonal leaf removal. Our precision equipment keeps expansive turf areas well-manicured without scalping high ridges or leaving unsightly ruts.",
-  faqs: [
+    "Nesbit's rolling terrain and mature trees create mixed sun-and-shade lawns that benefit from proper deck-height control (preventing scalping on ridges) and thorough autumn leaf cleanup.",
+  localProjects: [
     {
-      q: "Do you service acreage properties and large lots in Nesbit?",
-      a: "Yes, we handle residential acreage, long private gravel lanes, and estate yards throughout Nesbit and central DeSoto County.",
+      img: nesbitLawn,
+      title: "Residential Property Lawn Overhaul in Nesbit, MS",
+      service: "Lawn Care",
+      alt: "Residential lawn mowing and yard overhaul in Nesbit, MS",
     },
     {
-      q: "Can you provide recurring weekly grass cutting in Nesbit?",
-      a: "Yes, we have weekly and bi-weekly lawn mowing routes in Nesbit that include precision mowing, string trimming, edging, and hard surface blower cleanup.",
+      img: nesbitBarn,
+      title: "Warehouse & Agricultural Facility Cleaning in Nesbit",
+      service: "Warehouse Cleaning",
+      alt: "Agricultural barn and warehouse pressure washing in Nesbit, MS",
+    },
+    {
+      img: nesbitGravel,
+      title: "Gravel Driveway Installation & Compaction",
+      service: "Gravel Work",
+      alt: "Compacted gravel driveway installation and grading serving Nesbit, MS",
+    },
+  ],
+  localTestimonials: [
+    {
+      text: "Fantastic gravel driveway installation. Level, compacted perfectly, and it looks beautiful. They even hauled away all the old material without being asked. No mess, no hassle. Will definitely use again.",
+      name: "Mike D.",
+      role: "Homeowner · Nesbit, MS",
+      service: "Gravel Work",
+    },
+  ],
+  faqs: [
+    {
+      q: "Do you service multi-acre lots and private gravel driveways in Nesbit, MS?",
+      a: "Yes. We regularly mow multi-acre yards, trim fence lines, regrade long gravel driveways, and deliver fresh crushed limestone or screened topsoil across Nesbit (38651).",
+    },
+    {
+      q: "Can you set up recurring weekly lawn mowing in Nesbit?",
+      a: "Yes. Our weekly and bi-weekly routes through Nesbit include precision mowing, string trimming, crisp edging, and hard-surface blower cleanup.",
+    },
+    {
+      q: "Do you clean barns and homes in Nesbit?",
+      a: "Yes. We provide residential deep cleaning as well as high-pressure washing and sanitization for barns, workshops, and storage sheds.",
     },
   ],
   nearbyCities: [
@@ -39,54 +89,37 @@ const cityData = {
     { name: "Southaven, MS", slug: "southaven-ms" },
     { name: "Hernando, MS", slug: "hernando-ms" },
     { name: "Olive Branch, MS", slug: "olive-branch-ms" },
+    { name: "Walls, MS", slug: "walls-ms" },
   ],
 };
 
 function NesbitPage() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Brown Lawn Care & Cleaning Service, LLC - Nesbit",
-    "telephone": "+16625711048",
-    "url": "https://www.brownlawncarecleaningservicellc.com/service-areas/nesbit-ms",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Nesbit",
-      "addressRegion": "MS",
-      "postalCode": "38651",
-      "addressCountry": "US"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "Nesbit, MS"
-    }
-  };
+  const schemas = buildCityServiceSchema({
+    cityName: cityData.cityName,
+    stateCode: cityData.stateCode,
+    countyName: cityData.countyName,
+    zipCodes: cityData.zipCodes,
+    path: "/service-areas/nesbit-ms",
+    description: cityData.introDescription,
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      {schemas.map((schema, idx) => (
+        <script key={idx} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      ))}
       <CityPageTemplate {...cityData} />
     </>
   );
 }
 
 export const Route = createFileRoute("/service-areas/nesbit-ms")({
-  head: () => ({
-    meta: [
-      { title: "Lawn Care & Landscaping in Nesbit MS | Brown Lawn Care" },
-      { name: "description", content: "Reliable lawn mowing, landscaping, gravel driveway repair & tree trimming in Nesbit, MS (38651). Call (662) 571-1048 for free quotes." },
-      { property: "og:title", content: "Lawn Care & Landscaping in Nesbit MS | Brown Lawn Care" },
-      { property: "og:description", content: "Licensed, insured & bonded lawn care and cleaning services in Nesbit, MS. Fast 24-hr estimates." },
-      { property: "og:url", content: "https://www.brownlawncarecleaningservicellc.com/service-areas/nesbit-ms" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://www.brownlawncarecleaningservicellc.com/service-areas/nesbit-ms" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Lawn Care & Gravel Driveways Nesbit MS | Brown Lawn Care",
+      description:
+        "Weekly lawn mowing, gravel driveway installation & repair, landscaping, tree trimming & barn cleaning in Nesbit, MS (38651). Call (662) 571-1048.",
+      path: "/service-areas/nesbit-ms",
+    }),
   component: NesbitPage,
 });

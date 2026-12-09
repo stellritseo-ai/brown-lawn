@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { addWebEmail } from "@/lib/leads-store";
+import { trackQuoteSubmission } from "@/lib/analytics";
 import {
   Phone,
   Mail,
@@ -23,10 +24,12 @@ export function GetInTouch() {
   const { t } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleGitSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
+    setErrorMsg(null);
 
     const form = e.currentTarget;
     const name = (form.querySelector("input[name='name']") as HTMLInputElement)?.value || "";
@@ -46,10 +49,16 @@ export function GetInTouch() {
         message: msg,
         source: "Landing Get-In-Touch Form"
       });
-
+      trackQuoteSubmission("Homepage Quote Form", propertyType);
       setSubmitted(true);
     } catch (err) {
-      setSubmitted(true);
+      console.error("Homepage quote submission failed:", err);
+      setErrorMsg(
+        t(
+          "We could not submit your request online right now. Please call us directly at (662) 571-1048.",
+          "No pudimos enviar su solicitud en línea. Por favor llámenos al (662) 571-1048."
+        )
+      );
     } finally {
       setSubmitting(false);
     }
@@ -166,34 +175,40 @@ export function GetInTouch() {
                     <Field
                       label="Full Name *"
                       name="name"
-                      placeholder="Roy Brown"
+                      autoComplete="name"
+                      placeholder="Your full name"
                       required
                     />
                     <Field
                       label="Phone Number *"
                       name="phone"
                       type="tel"
-                      placeholder="(662) 571-1048"
+                      autoComplete="tel"
+                      placeholder="Your phone number"
                       required
                     />
                     <Field
                       label="Email Address *"
                       name="email"
                       type="email"
-                      placeholder="yourname@example.com"
+                      autoComplete="email"
+                      placeholder="you@example.com"
                       required
                     />
                     <Field
                       label="Address / City *"
                       name="address"
-                      placeholder="Horn Lake, MS"
+                      autoComplete="street-address"
+                      placeholder="Street address, City, State"
                       required
                     />
 
                     <div>
-                      <Label>Property Type</Label>
+                      <Label htmlFor="git-propertyType">Property Type</Label>
                       <select
+                        id="git-propertyType"
                         name="propertyType"
+                        aria-label="Property Type"
                         required
                         className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-4 focus:ring-[#2E7D32]/10 focus:border-[#2E7D32] focus:bg-white transition-all cursor-pointer"
                       >
@@ -205,9 +220,11 @@ export function GetInTouch() {
                     </div>
 
                     <div>
-                      <Label>How soon do you need service?</Label>
+                      <Label htmlFor="git-timeframe">How soon do you need service?</Label>
                       <select
+                        id="git-timeframe"
                         name="timeframe"
+                        aria-label="How soon do you need service?"
                         required
                         className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-4 focus:ring-[#2E7D32]/10 focus:border-[#2E7D32] focus:bg-white transition-all cursor-pointer"
                       >
@@ -219,8 +236,9 @@ export function GetInTouch() {
                     </div>
 
                     <div className="sm:col-span-2">
-                      <Label>Brief Description of the Job</Label>
+                      <Label htmlFor="git-message">Brief Description of the Job</Label>
                       <textarea
+                        id="git-message"
                         name="message"
                         rows={3}
                         placeholder="Tell us what you need — lawn care, landscaping, cleaning, tree removal, or gravel work..."
@@ -228,6 +246,12 @@ export function GetInTouch() {
                       />
                     </div>
                   </div>
+
+                  {errorMsg && (
+                    <div role="alert" className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs font-bold text-red-700">
+                      {errorMsg}
+                    </div>
+                  )}
 
                   <motion.button
                     whileHover={{ scale: 1.02 }}
@@ -305,9 +329,9 @@ function Item({
   );
 }
 
-function Label({ children }: { children: React.ReactNode }) {
+function Label({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) {
   return (
-    <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+    <label htmlFor={htmlFor} className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
       {children}
     </label>
   );
@@ -317,16 +341,20 @@ function Field({
   label,
   name,
   type = "text",
+  autoComplete,
   placeholder,
   required,
   className = "",
 }: any) {
+  const fieldId = `git-${name}`;
   return (
     <div className={className}>
-      <Label>{label}</Label>
+      <Label htmlFor={fieldId}>{label}</Label>
       <input
+        id={fieldId}
         name={name}
         type={type}
+        autoComplete={autoComplete}
         required={required}
         placeholder={placeholder}
         className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-4 focus:ring-[#2E7D32]/10 focus:border-[#2E7D32] focus:bg-white transition-all"

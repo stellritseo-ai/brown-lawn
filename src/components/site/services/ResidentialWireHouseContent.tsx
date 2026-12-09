@@ -45,9 +45,37 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 
-import serviceWireHouse from "@/assets/service-wire-house.png";
-import aboutEstateYard from "@/assets/about-estate-yard.png";
+import serviceWireHouse from "@/assets/service-wire-house.webp";
+import aboutEstateYard from "@/assets/about-estate-yard.webp";
 import bbbLogo from "@/assets/bbb.svg";
+import galleryRes1 from "@/assets/gallery/nesbit-warehouse-agricultural-cleaning.webp";
+import galleryRes2 from "@/assets/gallery/memphis-office-facility-deep-cleaning.webp";
+import galleryRes3 from "@/assets/gallery/horn-lake-commercial-exterior-wash.webp";
+import { FaqAccordion } from "../FaqAccordion";
+import { ServiceAreasLinksCard } from "../ServiceAreasLinksCard";
+
+export const RESIDENTIAL_WAREHOUSE_FAQS = [
+  {
+    q: "What does a residential move-in or move-out deep cleaning cover?",
+    a: "Our residential deep cleaning covers kitchen and appliance degreasing inside and out, full bathroom descaling and sanitization, baseboard and trim wiping, inside cabinet cleaning, interior window glass, and carpet steam extraction.",
+  },
+  {
+    q: "Do you provide warehouse cleaning and concrete floor pressure washing in Memphis and DeSoto County?",
+    a: "Yes. We use commercial high-pressure washing systems to degrease warehouse concrete floors, wash loading bays, and sanitize storage facilities and agricultural barns across Memphis, Horn Lake, Olive Branch, and West Memphis.",
+  },
+  {
+    q: "Are your home cleaning products safe for children and pets?",
+    a: "Yes. We use low-VOC, eco-conscious cleaning solutions for residential interiors that clean thoroughly without harsh lingering chemical odors.",
+  },
+  {
+    q: "Do you bring all cleaning supplies and pressure washing equipment?",
+    a: "Yes. Our crews bring all commercial vacuums, microfiber systems, eco-friendly cleaners, steam extractors, and high-PSI power washing equipment.",
+  },
+  {
+    q: "Can I schedule recurring house cleaning in Horn Lake or Southaven?",
+    a: "Yes. We offer weekly, bi-weekly, monthly, and one-time deep residential cleaning plans across Horn Lake, Southaven, Olive Branch, Hernando, and nearby communities.",
+  },
+];
 
 export function ResidentialWireHouseContent() {
   const { t } = useLanguage();
@@ -190,11 +218,17 @@ export function ResidentialWireHouseContent() {
   ];
 
   const addOnsResidential = [
-    { title: t("Lawn Mowing & Maintenance", "Cortado de Césped"), desc: t("Maintain pristine lawn appeal alongside interior clean", "Mantenga hermoso el jardín junto con la limpieza interior"), icon: Scissors },
-    { title: t("Landscaping & Design", "Paisajismo y Diseño"), desc: t("Mulching, sod installation & flower bed creation", "Instale mantillo, césped en rollo y jardineras"), icon: Trees },
-    { title: t("Tree & Brush Removal", "Remoción de Árboles"), desc: t("Remove dangerous limbs & cleared property brush", "Elimine ramas peligrosas y maleza acumulada"), icon: Trash2 },
-    { title: t("Gravel & Dirt Work", "Trabajos de Grava y Tierra"), desc: t("Driveway gravel repair, grading & topsoil delivery", "Reparación de entradas de grava y entrega de tierra"), icon: Truck },
-    { title: t("Exterior Pressure Washing", "Lavado a Presión Exterior"), desc: t("Clean house siding, driveways, decks & patios", "Limpie revestimientos de casas, entradas y patios"), icon: SprayCan },
+    { title: t("Lawn Mowing & Maintenance", "Cortado de Césped"), desc: t("Maintain pristine lawn appeal alongside interior clean", "Mantenga hermoso el jardín junto con la limpieza interior"), icon: Scissors, href: "/services/lawn-mowing" },
+    { title: t("Landscaping & Design", "Paisajismo y Diseño"), desc: t("Mulching, sod installation & flower bed creation", "Instale mantillo, césped en rollo y jardineras"), icon: Trees, href: "/services/landscaping" },
+    { title: t("Tree & Brush Removal", "Remoción de Árboles"), desc: t("Remove dangerous limbs & cleared property brush", "Elimine ramas peligrosas y maleza acumulada"), icon: Trash2, href: "/services/tree-brush-removal" },
+    { title: t("Gravel & Dirt Work", "Trabajos de Grava y Tierra"), desc: t("Driveway gravel repair, grading & topsoil delivery", "Reparación de entradas de grava y entrega de tierra"), icon: Truck, href: "/services/gravel-dirt-work" },
+    { title: t("Office & Commercial Clean", "Limpieza Comercial"), desc: t("Scheduled office janitorial & medical clinic cleaning", "Limpieza comercial de oficinas y clínicas"), icon: Sparkles, href: "/services/office-commercial-cleaning" },
+  ];
+
+  const recentProjects = [
+    { img: galleryRes1, title: "Warehouse & Barn Power Wash Sanitization", loc: "Nesbit, MS" },
+    { img: galleryRes2, title: "Interior Deep Cleaning & Floor Care", loc: "Memphis, TN" },
+    { img: galleryRes3, title: "Exterior Pressure Washing & Cleanup", loc: "Horn Lake, MS" },
   ];
 
   return (
@@ -221,18 +255,18 @@ export function ResidentialWireHouseContent() {
                 <span>{t("Residential Care & Agricultural Sanitation", "Cuidado Residencial y Desinfección Agrícola")}</span>
               </div>
 
-              {/* Title */}
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#111111] tracking-tight leading-[1.15]">
-                {t("Residential & Warehouse ", "Limpieza Residencial y de ")}
+              {/* Section Title */}
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#111111] tracking-tight leading-[1.15]">
+                {t("Home Deep Cleaning & ", "Limpieza Profunda y ")}
                 <span className="bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] bg-clip-text text-transparent">
-                  {t("Cleaning", "Galpones Agrícolas")}
+                  {t("Warehouse Pressure Washing", "Lavado de Almacenes")}
                 </span>
-              </h1>
+              </h2>
 
               {/* Subheadline Tagline */}
-              <h2 className="mt-3 text-lg sm:text-xl font-extrabold text-[#2E7D32] tracking-tight">
-                {t("Expert Cleaning Services for Your Home and Commercial Warehouses", "Servicios Expertos de Limpieza para Su Hogar y Almacenes")}
-              </h2>
+              <p className="mt-3 text-lg sm:text-xl font-extrabold text-[#2E7D32] tracking-tight">
+                {t("Thorough Cleaning for Homes, Warehouses & Agricultural Barns", "Servicios Expertos de Limpieza para Su Hogar y Almacenes")}
+              </p>
 
               {/* Intro Paragraph */}
               <p className="mt-5 text-slate-700 text-base sm:text-lg leading-relaxed font-medium">
@@ -638,6 +672,46 @@ export function ResidentialWireHouseContent() {
         </div>
       </section>
 
+      {/* ── RECENT CLEANING PROJECTS ───────────────────────────────────── */}
+      <section className="py-16 bg-white border-b border-slate-100">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 text-left">
+            <div>
+              <span className="text-xs font-black uppercase tracking-widest text-[#2E7D32]">
+                {t("Verified Local Work", "Trabajo Local Verificado")}
+              </span>
+              <h2 className="mt-1 text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
+                {t("Recent Residential & Warehouse Cleaning Projects", "Proyectos Recientes de Limpieza Residencial y Almacenes")}
+              </h2>
+            </div>
+            <Link to="/projects" className="text-xs font-black uppercase tracking-wider text-[#2E7D32] hover:underline inline-flex items-center gap-1.5">
+              {t("View Full Gallery", "Ver Galería Completa")} <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {recentProjects.map((proj) => (
+              <figure key={proj.title} className="rounded-2xl overflow-hidden border border-slate-200 bg-[#F7F7F7] shadow-xs text-left">
+                <img
+                  src={proj.img}
+                  alt={`${proj.title} in ${proj.loc} — Brown Lawn Care & Cleaning Service`}
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-56 object-cover"
+                />
+                <figcaption className="p-4">
+                  <div className="text-sm font-black text-[#111111]">{proj.title}</div>
+                  <div className="text-xs font-semibold text-[#2E7D32] mt-0.5 flex items-center gap-1">
+                    <MapPin className="w-3 h-3" /> {proj.loc}
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── FREQUENTLY ASKED QUESTIONS (FAQS) ───────────────────────────── */}
       <section className="py-16 sm:py-24 bg-[#F7F7F7] border-y border-slate-200">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -646,33 +720,12 @@ export function ResidentialWireHouseContent() {
               {t("Got Questions?", "¿Tiene Preguntas?")}
             </span>
             <h2 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-black text-[#111111] tracking-tight">
-              {t("Frequently Asked Questions", "Preguntas Frecuentes")}
+              {t("Residential & Warehouse Cleaning FAQs", "Preguntas Frecuentes")}
             </h2>
           </div>
 
-          <div className="mt-10 space-y-4">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="rounded-2xl bg-white border border-slate-200 overflow-hidden transition shadow-2xs"
-                >
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full text-left p-5 flex items-center justify-between gap-4 font-black text-sm sm:text-base text-[#111111] hover:text-[#2E7D32] transition-colors cursor-pointer"
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown className={`w-5 h-5 text-[#D4AF37] shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 font-medium leading-relaxed border-t border-slate-100 pt-3">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+          <div className="mt-10">
+            <FaqAccordion faqs={RESIDENTIAL_WAREHOUSE_FAQS} groupName="residential-warehouse-faq" />
           </div>
         </div>
       </section>
@@ -684,20 +737,24 @@ export function ResidentialWireHouseContent() {
             {t("Complete Property Care", "Cuidado Completo de Propiedad")}
           </span>
           <h2 className="mt-4 text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
-            {t("Combine Residential & Agricultural Cleaning With Outdoor Services", "Combine Limpieza Residencial y Agrícola Con Servicios Exteriores")}
+            {t("Combine Residential & Warehouse Cleaning With Outdoor Services", "Combine Limpieza Con Servicios Exteriores")}
           </h2>
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-left">
             {addOnsResidential.map((add) => {
               const Icon = add.icon;
               return (
-                <div key={add.title} className="p-5 rounded-2xl bg-[#F7F7F7] border border-slate-200 hover:border-[#2E7D32] transition shadow-2xs">
-                  <div className="w-9 h-9 rounded-xl bg-[#2E7D32]/10 text-[#2E7D32] flex items-center justify-center mb-3">
+                <Link
+                  key={add.title}
+                  to={add.href as any}
+                  className="group p-5 rounded-2xl bg-[#F7F7F7] border border-slate-200 hover:border-[#2E7D32] hover:shadow-md transition shadow-2xs block"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-[#2E7D32]/10 group-hover:bg-[#2E7D32] text-[#2E7D32] group-hover:text-[#FFD54F] flex items-center justify-center mb-3 transition-colors">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h4 className="text-xs font-black text-[#111111]">{add.title}</h4>
+                  <h3 className="text-xs font-black text-[#111111] group-hover:text-[#2E7D32] transition-colors">{add.title}</h3>
                   <p className="text-[11px] text-slate-500 font-semibold mt-1 leading-snug">{add.desc}</p>
-                </div>
+                </Link>
               );
             })}
           </div>
@@ -705,60 +762,13 @@ export function ResidentialWireHouseContent() {
       </section>
 
       {/* ── SERVICE AREAS (MS, TN, AR) ─────────────────────────────────── */}
-      <section className="py-16 sm:py-20 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-[#111111] text-white p-8 sm:p-12 border border-[#D4AF37]/30 shadow-2xl relative overflow-hidden">
-            <div aria-hidden className="absolute -right-20 -top-20 w-80 h-80 bg-[#2E7D32]/20 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="text-center max-w-3xl mx-auto relative z-10">
-              <span className="text-xs font-black uppercase tracking-widest text-[#FFD54F] bg-white/10 px-3.5 py-1 rounded-full border border-white/20">
-                {t("Service Radius", "Radio de Servicio")}
-              </span>
-              <h2 className="mt-4 text-2xl sm:text-3xl font-black text-white tracking-tight">
-                {t("Residential & Warehouse Cleaning Service Areas (50-Mile Radius)", "Áreas de Servicio de Limpieza Residencial y de Almacenes (50 Millas)")}
-              </h2>
-              <p className="mt-2 text-slate-300 text-xs sm:text-sm font-medium">
-                {t(
-                  "We provide home housekeeping, move-in deep cleaning, and warehouse power washing across Horn Lake and a 50-mile radius:",
-                  "Ofrecemos limpieza del hogar, mudanzas y lavado a presión de almacenes en Horn Lake y 50 millas a la redonda:"
-                )}
-              </p>
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-left relative z-10">
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Mississippi</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  Horn Lake, Southaven, Olive Branch, Hernando, Nesbit, Walls, Tunica, Senatobia, Batesville, Oxford, and surrounding communities.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Tennessee</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  Memphis, Germantown, Bartlett, Collierville, Arlington, and surrounding areas.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
-                  <MapPin className="w-4 h-4 text-[#FFD54F]" />
-                  <h4 className="text-sm font-black text-[#FFD54F]">Arkansas</h4>
-                </div>
-                <p className="text-xs text-slate-200 font-semibold leading-relaxed">
-                  West Memphis, Marion, and surrounding communities.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ServiceAreasLinksCard
+        heading={t("Residential & Warehouse Cleaning Service Areas", "Áreas de Servicio de Limpieza Residencial y de Almacenes")}
+        description={t(
+          "We provide home deep cleaning, move-in/out turnovers, and warehouse power washing across Horn Lake, Southaven, Olive Branch, Memphis, West Memphis, and surrounding areas.",
+          "Ofrecemos limpieza del hogar, mudanzas y lavado a presión de almacenes en Horn Lake y 50 millas a la redonda."
+        )}
+      />
 
       {/* ── GET STARTED TODAY CTA BANNER ───────────────────────────────── */}
       <section className="py-16 sm:py-20 bg-[#2E7D32] text-white relative overflow-hidden">

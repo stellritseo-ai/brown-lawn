@@ -4,27 +4,14 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { Testimonials } from "@/components/site/Testimonials";
 import { EmergencyCTA } from "@/components/site/EmergencyCTA";
 import { useLanguage } from "@/hooks/useLanguage";
+import { buildBreadcrumbSchema, buildPageHead } from "@/lib/seo";
 
 function ReviewsPage() {
   const { t } = useLanguage();
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.brownlawncarecleaningservicellc.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Testimonials",
-        "item": "https://www.brownlawncarecleaningservicellc.com/reviews"
-      }
-    ]
-  };
+  const schema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Reviews", path: "/reviews" },
+  ]);
 
   return (
     <SiteLayout>
@@ -33,9 +20,9 @@ function ReviewsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <PageHeader
-        eyebrow={t("Testimonials", "Testimonios")}
-        title={t("What Our Customers Say", "Lo Que Dicen Nuestros Clientes")}
-        subtitle={t("Real experiences from homeowners and businesses across Horn Lake, MS & 50-mile radius.", "Experiencias reales de propietarios y empresas en Horn Lake, MS y 50 millas a la redonda.")}
+        eyebrow={t("Customer Testimonials", "Testimonios de Clientes")}
+        title={t("Brown Lawn Care & Cleaning Customer Reviews", "Reseñas de Clientes de Brown Lawn Care & Cleaning")}
+        subtitle={t("Feedback from residential homeowners and commercial property managers across Horn Lake, Southaven, Olive Branch, Hernando, Nesbit, and Memphis.", "Experiencias reales de propietarios y empresas en Horn Lake, MS y áreas cercanas.")}
       />
       <Testimonials isGrid={true} />
       <EmergencyCTA />
@@ -44,19 +31,12 @@ function ReviewsPage() {
 }
 
 export const Route = createFileRoute("/reviews")({
-  head: () => ({
-    meta: [
-      { title: "Customer Reviews & Testimonials | Brown Lawn Care & Cleaning Service LLC" },
-      { name: "description", content: "Read verified customer reviews for Brown Lawn Care & Cleaning Service LLC. Trusted 5-star lawn care, landscaping, tree removal, and office cleaning in Horn Lake, MS & DeSoto County." },
-      { property: "og:title", content: "Customer Reviews & Testimonials | Brown Lawn Care & Cleaning Service LLC" },
-      { property: "og:description", content: "Real customer reviews and 5-star testimonials from Horn Lake, Southaven, Olive Branch, and Memphis." },
-      { property: "og:url", content: "https://www.brownlawncarecleaningservicellc.com/reviews" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://www.brownlawncarecleaningservicellc.com/reviews" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Customer Reviews | Brown Lawn Care & Cleaning Horn Lake MS",
+      description:
+        "Read customer testimonials for Brown Lawn Care & Cleaning Service, LLC covering lawn mowing, landscaping, tree removal, gravel work, and office cleaning.",
+      path: "/reviews",
+    }),
   component: ReviewsPage,
 });

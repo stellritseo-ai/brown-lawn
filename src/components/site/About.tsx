@@ -1,5 +1,5 @@
 import { CheckCircle2 } from "lucide-react";
-import aboutTeamImg from "@/assets/about-hero-landscaping.png";
+import aboutTeamImg from "@/assets/about-hero-landscaping.webp";
 import { Counter } from "./Counter";
 import { useLanguage } from "@/hooks/useLanguage";
 

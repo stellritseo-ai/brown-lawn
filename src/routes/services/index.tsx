@@ -3,125 +3,61 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { Services } from "@/components/site/Services";
 import { Process } from "@/components/site/Process";
 import { EmergencyCTA } from "@/components/site/EmergencyCTA";
+import { ServiceAreasLinksCard } from "@/components/site/ServiceAreasLinksCard";
 import { useLanguage } from "@/hooks/useLanguage";
+import {
+  BUSINESS_NAME,
+  BUSINESS_PHONE_E164,
+  ORG_ID,
+  REAL_POSTAL_ADDRESS,
+  SITE_URL,
+  VERIFIED_SERVICE_AREAS,
+  buildBreadcrumbSchema,
+  buildPageHead,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/services/")({
-  head: () => ({
-    meta: [
-      { title: "Lawn Care & Cleaning Services | Brown Lawn Care & Cleaning Service LLC" },
-      { name: "description", content: "Full-service lawn mowing, landscape design, tree removal, gravel driveways, and commercial/residential cleaning in Horn Lake, MS & 50-mile radius across MS, TN, and AR." },
-      { property: "og:title", content: "Lawn Care & Cleaning Services | Brown Lawn Care & Cleaning Service LLC" },
-      { property: "og:description", content: "Full-service property care, lawn maintenance, landscaping, and cleaning solutions in Horn Lake, MS." },
-      { property: "og:url", content: "https://www.brownlawncarecleaningservicellc.com/services" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://www.brownlawncarecleaningservicellc.com/services" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Lawn Care, Landscaping & Cleaning Services | Horn Lake MS",
+      description:
+        "Explore weekly lawn mowing, commercial groundskeeping, landscaping, mulch, tree removal, gravel driveways & commercial cleaning in Horn Lake, MS and Memphis.",
+      path: "/services",
+    }),
   component: ServicesIndex,
 });
 
 function ServicesIndex() {
   const { t } = useLanguage();
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.brownlawncarecleaningservicellc.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Services",
-        "item": "https://www.brownlawncarecleaningservicellc.com/services"
-      }
-    ]
-  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]);
 
   const serviceHubSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "serviceType": "Property Maintenance and Cleaning Services",
-    "provider": {
+    serviceType: "Lawn Care, Landscaping, Tree Removal & Cleaning Services",
+    provider: {
       "@type": "HomeAndConstructionBusiness",
-      "name": "Brown Lawn Care & Cleaning Service, LLC",
-      "telephone": "+16625711048",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Alden Lake Dr W",
-        "addressLocality": "Horn Lake",
-        "addressRegion": "MS",
-        "postalCode": "38637",
-        "addressCountry": "US"
-      }
+      "@id": ORG_ID,
+      name: BUSINESS_NAME,
+      telephone: BUSINESS_PHONE_E164,
+      address: REAL_POSTAL_ADDRESS,
     },
-    "areaServed": [
-      { "@type": "City", "name": "Horn Lake, MS" },
-      { "@type": "City", "name": "Southaven, MS" },
-      { "@type": "City", "name": "Olive Branch, MS" },
-      { "@type": "City", "name": "Hernando, MS" },
-      { "@type": "City", "name": "Memphis, TN" }
-    ],
-    "hasOfferCatalog": {
+    areaServed: VERIFIED_SERVICE_AREAS.map((a) => ({ "@type": "City", name: a.name })),
+    hasOfferCatalog: {
       "@type": "OfferCatalog",
-      "name": "Full Property Services Catalog",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Lawn Mowing & Maintenance",
-            "url": "https://www.brownlawncarecleaningservicellc.com/services/lawn-mowing"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Landscaping & Design",
-            "url": "https://www.brownlawncarecleaningservicellc.com/services/landscaping"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Tree & Brush Removal",
-            "url": "https://www.brownlawncarecleaningservicellc.com/services/tree-brush-removal"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Gravel & Dirt Work",
-            "url": "https://www.brownlawncarecleaningservicellc.com/services/gravel-dirt-work"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Office & Commercial Cleaning",
-            "url": "https://www.brownlawncarecleaningservicellc.com/services/office-commercial-cleaning"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Residential & Warehouse Cleaning",
-            "url": "https://www.brownlawncarecleaningservicellc.com/services/residential-wire-house-cleaning"
-          }
-        }
-      ]
-    }
+      name: "Full Property Maintenance & Cleaning Catalog",
+      itemListElement: [
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Lawn Mowing & Maintenance", url: `${SITE_URL}/services/lawn-mowing` } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Landscaping & Design", url: `${SITE_URL}/services/landscaping` } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Tree & Brush Removal", url: `${SITE_URL}/services/tree-brush-removal` } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Gravel & Dirt Work", url: `${SITE_URL}/services/gravel-dirt-work` } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Office & Commercial Cleaning", url: `${SITE_URL}/services/office-commercial-cleaning` } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Residential & Warehouse Cleaning", url: `${SITE_URL}/services/residential-wire-house-cleaning` } },
+      ],
+    },
   };
 
   return (
@@ -136,10 +72,14 @@ function ServicesIndex() {
       />
       <PageHeader
         eyebrow={t("Services", "Servicios")}
-        title={t("What We Do — From Your Lawn to Your Office.", "Lo Que Hacemos — Desde Su Césped Hasta Su Oficina.")}
-        subtitle={t("Licensed, insured, and bonded property care across Horn Lake and the 50-mile radius.", "Cuidado de propiedad licenciado y asegurado en Horn Lake y 50 millas a la redonda.")}
+        title={t("Lawn Care, Landscaping & Cleaning Services in Horn Lake, MS", "Servicios de Césped, Paisajismo y Limpieza en Horn Lake, MS")}
+        subtitle={t("Licensed, insured, and bonded residential and commercial property care across Horn Lake, DeSoto County, and Greater Memphis.", "Cuidado de propiedad licenciado y asegurado en Horn Lake y 50 millas a la redonda.")}
       />
       <Services />
+      <ServiceAreasLinksCard
+        heading={t("Communities We Serve Across MS, TN & AR", "Comunidades Que Servimos en MS, TN y AR")}
+        description={t("Headquartered in Horn Lake, MS, our lawn care and cleaning crews operate weekly routes throughout DeSoto County, Shelby County, and West Memphis.", "Con sede en Horn Lake, MS, nuestros equipos operan rutas semanales en el condado de DeSoto, Shelby y West Memphis.")}
+      />
       <Process />
       <EmergencyCTA />
     </>

@@ -14,17 +14,18 @@ import {
   ShieldCheck,
   MapPin,
   Clock,
-  Phone
+  Phone,
+  Truck
 } from "lucide-react";
 
-import mowingImg from "@/assets/service-mowing.png";
-import landscapingImg from "@/assets/service-landscaping.png";
-import officeImg from "@/assets/service-office-cleaning.png";
-import wireHouseImg from "@/assets/service-wire-house.png";
-import brushImg from "@/assets/service-brush-removal.png";
-import commercialImg from "@/assets/service-commercial-cleaning.png";
-import smallTreeCuttingImg from "@/assets/service-small-tree-cutting.png";
-import smallTreeTrimmingImg from "@/assets/service-small-tree-trimming.png";
+import mowingImg from "@/assets/service-mowing.webp";
+import landscapingImg from "@/assets/service-landscaping.webp";
+import officeImg from "@/assets/service-office-cleaning.webp";
+import wireHouseImg from "@/assets/service-wire-house.webp";
+import brushImg from "@/assets/service-brush-removal.webp";
+import gravelImg from "@/assets/service-gravel.webp";
+import smallTreeCuttingImg from "@/assets/service-small-tree-cutting.webp";
+import smallTreeTrimmingImg from "@/assets/service-small-tree-trimming.webp";
 
 import {
   Carousel,
@@ -65,7 +66,10 @@ function ServiceCard({
       {/* Background Image */}
       <img
         src={s.image}
-        alt={s.title}
+        alt={`${s.title} in Horn Lake, MS — Brown Lawn Care & Cleaning Service`}
+        width={900}
+        height={675}
+        decoding="async"
         className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
         loading="lazy"
       />
@@ -242,19 +246,19 @@ export function Services() {
       to: "/services/tree-brush-removal"
     },
     {
-      id: "commercial-cleaning",
-      category: "cleaning",
-      icon: Home,
-      title: t("Residential & Commercial Clean", "Limpieza Residencial y Comercial"),
-      categoryLabel: t("Cleaning", "Limpieza"),
-      desc: t("Comprehensive interior deep cleaning and exterior property wash tailored for homes and businesses.", "Limpieza interior profunda a medida y lavado de propiedad para casas y negocios."),
+      id: "gravel-dirt-work",
+      category: "heavy",
+      icon: Truck,
+      title: t("Gravel Driveways & Dirt Work", "Entradas de Grava y Nivelación"),
+      categoryLabel: t("Gravel & Grading", "Grava y Tierra"),
+      desc: t("Gravel driveway installation, pothole and washout repair, site grading, screened topsoil delivery, and drainage solutions.", "Instalación y reparación de entradas de grava, nivelación de terrenos, tierra vegetal y soluciones de drenaje."),
       features: [
-        t("Deep Interior Sanitation", "Limpieza Interior Profunda"),
-        t("Exterior Power Washing", "Lavado Exterior a Presión"),
-        t("Tailored Maintenance", "Planes de Mantenimiento a Medida")
+        t("Gravel Driveway Repair & Install", "Reparación e Instalación de Grava"),
+        t("Site Grading & Topsoil Delivery", "Nivelación y Tierra Vegetal"),
+        t("French Drains & Runoff Control", "Drenaje Francés y Control de Agua")
       ],
-      image: commercialImg,
-      to: "/services/office-commercial-cleaning"
+      image: gravelImg,
+      to: "/services/gravel-dirt-work"
     }
   ];
 

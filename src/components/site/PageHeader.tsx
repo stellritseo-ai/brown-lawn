@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { VIDEO } from "./LazyVideo";
 
 export function PageHeader({
   eyebrow,
@@ -13,15 +14,16 @@ export function PageHeader({
     <section className="relative isolate overflow-hidden bg-[#0A140B] pt-28 sm:pt-36 pb-20 sm:pb-28 text-white">
       {/* Background Video */}
       <div className="absolute inset-0 -z-10">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
+        {/* Static poster instead of a 17 MB looping video on every inner page (CWV) */}
+        <img
+          src={VIDEO.heroPoster}
+          alt=""
+          aria-hidden="true"
+          width={1280}
+          height={720}
+          decoding="async"
           className="h-full w-full object-cover opacity-20"
-        >
-          <source src="https://res.cloudinary.com/ki6vfkhw/video/upload/v1787692982/herovideo.mov" />
-        </video>
+        />
         {/* Deep layered gradients */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A140B]/70 via-[#0A140B]/80 to-[#0A140B]" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#2E7D32]/10 via-transparent to-[#D4AF37]/5" />

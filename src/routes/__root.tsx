@@ -11,11 +11,11 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import favIcon from "../assets/logo.png";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LanguageProvider } from "../hooks/useLanguage";
 import { getSiteSettings } from "../lib/leads-store";
 import { Analytics } from "@vercel/analytics/react";
+import { trackEmailClick, trackPageView, trackPhoneClick } from "../lib/analytics";
 
 function NotFoundComponent() {
   return (
@@ -127,26 +127,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#2E7D32" },
-      { title: "Brown Lawn Care & Cleaning Service, LLC | Horn Lake, MS" },
-      { name: "description", content: "Family-owned lawn care, landscaping, tree removal, gravel driveway repair, and commercial/residential cleaning in Horn Lake, MS & 50-mile radius across MS, TN, and AR. Licensed, insured, bonded." },
-      { name: "robots", content: "index, follow" },
       { name: "author", content: "Brown Lawn Care & Cleaning Service, LLC" },
       { name: "geo.region", content: "US-MS" },
       { name: "geo.placename", content: "Horn Lake, MS" },
-      { name: "geo.position", content: "34.9537;-90.0348" },
-      { name: "ICBM", content: "34.9537, -90.0348" },
-      { property: "og:title", content: "Brown Lawn Care & Cleaning Service, LLC | Horn Lake, MS" },
-      { property: "og:description", content: "15+ Years Experience & 6 Years in Business — Licensed, Insured & Bonded Lawn Care, Landscaping & Cleaning in Horn Lake, MS & 50-Mile Radius." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.brownlawncarecleaningservicellc.com" },
-      { property: "og:image", content: "https://www.brownlawncarecleaningservicellc.com/android-chrome-512x512.png" },
-      { property: "og:site_name", content: "Brown Lawn Care & Cleaning Service, LLC" },
-      { property: "og:locale", content: "en_US" },
-      { property: "og:locale:alternate", content: "es_US" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Brown Lawn Care & Cleaning Service, LLC | Horn Lake, MS" },
-      { name: "twitter:description", content: "Family-owned lawn care, landscaping, tree removal, gravel driveway repair, and commercial/residential cleaning in Horn Lake, MS & 50-mile radius across MS, TN, and AR." },
-      { name: "twitter:image", content: "https://www.brownlawncarecleaningservicellc.com/android-chrome-512x512.png" },
     ],
     links: [
       { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
@@ -154,6 +137,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "shortcut icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       { rel: "manifest", href: "/manifest.json" },
+      { rel: "preconnect", href: "https://res.cloudinary.com", crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: "https://res.cloudinary.com" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -210,6 +194,26 @@ function RootComponent() {
   const isDashboard = location.pathname.startsWith("/dashboard");
   const isApi = location.pathname.startsWith("/api");
   const [maintenance, setMaintenance] = useState(false);
+
+  useEffect(() => {
+    trackPageView(location.pathname);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const handleGlobalClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const href = anchor.getAttribute("href") || "";
+      if (href.startsWith("tel:")) {
+        trackPhoneClick(anchor.dataset.track || anchor.closest("header, footer, section, main")?.tagName?.toLowerCase() || "link");
+      } else if (href.startsWith("mailto:")) {
+        trackEmailClick(anchor.dataset.track || anchor.closest("header, footer, section, main")?.tagName?.toLowerCase() || "link");
+      }
+    };
+    document.addEventListener("click", handleGlobalClick, { passive: true });
+    return () => document.removeEventListener("click", handleGlobalClick);
+  }, []);
 
   useEffect(() => {
     if (!isDashboard && !isApi) {
